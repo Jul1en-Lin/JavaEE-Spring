@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .font32 {
+            font-size: 32px;
+            color: rgb(92, 23, 92);
+        }
+        /* div a 表示子孙选择器，选择 div 里面的所有 a 标签 */
+        div a {
+            font-size: 24px;
+            color: rgb(23, 92, 92);
+        }
+        /* ul>li 表示相邻选择器，选择 ul 下面的所有 li 标签 */
+        ul>li {
+            color: rgb(117, 25, 28);
+        }
+    </style>
+</head>
+<body>
+    <div class="font32">我是一个div, class为font32</div>
+    <div class="font32">我是一个div, class为font32</div>
+    <div><a href="#" >我是一个div1</a></div>
+    <div><a href="#" >我是一个div2</a></div>
+    <!-- li 标签在 ul 或 ol 里面使用 -->
+    <!-- ul 无序列表 -->
+    <ul>
+        <li>aaa</li>
+        <li>bbb</li>
+        <li><a href="#">ccc</a></li>
+    </ul>
+    <!-- ol 有序列表 -->
+    <ol>
+        <li>1111</li>
+        <li>2222</li>
+        <li>3333</li>
+    </ol>
+    <!-- 与 inputbotton 相似 -->
+    <input type="button" value="提交"><br>
+    <button id="submit">提交</button>
+</body>
+</html>
