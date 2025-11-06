@@ -3,7 +3,14 @@ package com.bite.spring.demo;
 public class Student {
     private String name;
     private int age;
+    private int gender;
 
+    public  Student() {}
+    public Student(String name, int age,int gender) {
+        this.name = name;
+        this.age = age;
+        this.gender = gender;
+    }
     public int getGender() {
         return gender;
     }
@@ -28,7 +35,7 @@ public class Student {
         this.name = name;
     }
 
-    private int gender;
+
 
     @Override
     public String toString() {
