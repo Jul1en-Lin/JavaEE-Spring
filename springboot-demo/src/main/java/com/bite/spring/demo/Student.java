@@ -1,11 +1,18 @@
 package com.bite.spring.demo;
 
+
+import lombok.Data;
+import lombok.Setter;
+
+// lombok 依赖解决 get set 等繁琐方法
+@Data
 public class Student {
+    // @Setter // 限定name只生成set方法
     private String name;
     private int age;
     private int gender;
 
-    public  Student() {}
+    /*public  Student() {}
     public Student(String name, int age,int gender) {
         this.name = name;
         this.age = age;
@@ -44,5 +51,5 @@ public class Student {
                 ", age=" + age +
                 ", gender=" + gender +
                 '}';
-    }
+    }*/
 }

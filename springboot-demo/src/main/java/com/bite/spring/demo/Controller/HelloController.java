@@ -1,5 +1,6 @@
-package com.bite.spring.demo;
+package com.bite.spring.demo.Controller;
 
+import com.bite.spring.demo.Student;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
