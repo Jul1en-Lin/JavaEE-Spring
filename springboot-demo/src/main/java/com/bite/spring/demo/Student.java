@@ -1,10 +1,12 @@
 package com.bite.spring.demo;
 
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Setter;
 
 // lombok 依赖解决 get set 等繁琐方法
+@AllArgsConstructor
 @Data
 public class Student {
     // @Setter // 限定name只生成set方法
