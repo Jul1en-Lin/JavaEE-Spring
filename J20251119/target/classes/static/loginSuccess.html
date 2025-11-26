@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    登录人: <span id="loginUser"></span>
+    <script src="jquery-3.7.1.js"></script>
+    <h1>Login Success!</h1>
+
+    <script>
+        $.ajax({
+            url: "/user/getLoginUser",
+            type: "get",
+            success: function(userName){
+                $("#loginUser").text(userName);
+            }
+        });
+    </script>
+</body>
+</html>
