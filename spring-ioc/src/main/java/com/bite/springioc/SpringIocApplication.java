@@ -100,6 +100,7 @@ public class SpringIocApplication {
          * 可见是用String数组接收的，且value 和 name 是一样的 且value能省略
          * 故可以传String数组
          */
+        Student ss = (Student)run.getBean("aaa");
     }
 
 }
