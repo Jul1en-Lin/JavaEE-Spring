@@ -7,14 +7,14 @@ import org.springframework.stereotype.Component;
 @Component
 public class Car {
 
-    @Autowired
-    private Framework framework;
-
-    public Car() {
-        System.out.println("car already");
-    }
-
-    public void run() {
-        System.out.println("car run");
-    }
+//    @Autowired
+//    private Framework framework;
+//
+//    public Car() {
+//        System.out.println("car already");
+//    }
+//
+//    public void run() {
+//        System.out.println("car run");
+//    }
 }

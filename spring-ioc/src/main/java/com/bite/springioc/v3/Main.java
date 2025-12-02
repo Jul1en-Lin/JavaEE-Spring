@@ -10,10 +10,10 @@ public class Main {
         Car car = new Car();*/
 
         // 使用spring容器
-        ApplicationContext context =
-                new AnnotationConfigApplicationContext("com.bite.springioc.v3");
-
-        Car car = context.getBean(Car.class);
-        car.run();
+//        ApplicationContext context =
+//                new AnnotationConfigApplicationContext("com.bite.springioc.v3");
+//
+//        Car car = context.getBean(Car.class);
+//        car.run();
     }
 }

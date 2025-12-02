@@ -6,8 +6,8 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class Tire {
-    private Integer size = 12;
-    public Tire() {
-        System.out.println("TierSize: " + size);
-    }
+//    private Integer size = 12;
+//    public Tire() {
+//        System.out.println("TierSize: " + size);
+//    }
 }

@@ -6,10 +6,10 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class Bottom {
-    @Autowired
-    private Tire tire;
-
-    public Bottom() {
-        System.out.println("tire already");
-    }
+//    @Autowired
+//    private Tire tire;
+//
+//    public Bottom() {
+//        System.out.println("tire already");
+//    }
 }

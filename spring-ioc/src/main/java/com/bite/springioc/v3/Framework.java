@@ -6,10 +6,10 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class Framework {
-    @Autowired
-    private Bottom bottom;
-
-    public Framework() {
-        System.out.println("bottom already");
-    }
+//    @Autowired
+//    private Bottom bottom;
+//
+//    public Framework() {
+//        System.out.println("bottom already");
+//    }
 }
