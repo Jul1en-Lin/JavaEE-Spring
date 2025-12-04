@@ -1,0 +1,23 @@
+String:
+  value1: Hello \n Spring Boot
+  value2: 'Hello \n Spring Boot'
+  value3: "Hello \n Spring Boot"
+#字符串识别换行
+#单引号作用效果相当于不加单引号
+
+#能以对象的形式读取属性(实现DataTypes类)
+dbtypes:
+  # 读取集合（-表示集合的元素）
+  name:
+    - mysql
+    - sqlserver
+    - db2
+  # 读取Map
+  map:
+    k1: v1
+    k2: v2
+    k3: v3
+  # 读取对象
+  Student:
+    name: Asen
+    age: 28

@@ -1,21 +1,10 @@
 package com.bite.springioc;
 
-import com.bite.springioc.component.StudentComponent;
-import com.bite.springioc.component.UserComponent;
-import com.bite.springioc.config.UserConfig;
-import com.bite.springioc.controller.UserController;
-import com.bite.springioc.rep.UserRepository;
+import com.bite.springioc.controller.ReadPropController;
 import com.bite.springioc.service.UserService;
-import entity.Student;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Controller;
-import org.springframework.stereotype.Repository;
-import org.springframework.stereotype.Service;
 
 
 // @SpringBootApplication Spring启动类默认扫描所在的路径以及子孙路径的代码
@@ -106,8 +95,9 @@ public class SpringIocApplication {
 //        UserController bean = text.getBean(UserController.class);
 //        bean.print();
 
-        UserService bean = text.getBean(UserService.class);
-        bean.print();
+//        UserService bean = text.getBean(UserService.class);
+//        bean.print();
+
 
     }
 

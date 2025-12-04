@@ -1,6 +1,6 @@
 package com.bite.springioc.service;
 
-import entity.Student;
+import com.bite.springioc.entity.Student;
 import jakarta.annotation.Resource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;

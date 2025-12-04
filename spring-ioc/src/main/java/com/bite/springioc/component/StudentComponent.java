@@ -1,8 +1,7 @@
 package com.bite.springioc.component;
 
-import entity.Student;
+import com.bite.springioc.entity.Student;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 
 @Component

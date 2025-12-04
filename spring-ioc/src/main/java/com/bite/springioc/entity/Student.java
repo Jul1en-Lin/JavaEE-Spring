@@ -1,4 +1,4 @@
-package entity;
+package com.bite.springioc.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
