@@ -1,0 +1,8 @@
+captcha:
+  width: 150
+  height: 50
+  codeCount: 4
+  lineCount: 150
+  session:
+    name: sessionCode
+    date: sessionDate
