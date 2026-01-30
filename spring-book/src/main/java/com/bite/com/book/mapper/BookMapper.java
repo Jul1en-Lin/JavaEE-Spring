@@ -1,11 +1,11 @@
 package com.bite.com.book.mapper;
 
 import com.bite.com.book.entity.BookInfo;
+import com.bite.com.book.entity.Page;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 @Mapper
@@ -21,4 +21,16 @@ public interface BookMapper {
     value (#{bookName}, #{author}, #{count}, #{price}, #{publish}, #{status})
     """)
     Integer insertBook(BookInfo bookInfo);
+
+    @Select("select * from book_info where id = #{id}")
+    BookInfo queryBookById(Integer id);
+
+    @Select("select * from book_info where status != 0 limit #{offset},#{pageSize}")
+    List<BookInfo> getListByPage(Page page);
+
+    @Select("select count(1) book_info where status != 0")
+    Integer count();
+
+    // 使用动态sql，在resources/mapper/BookMapper.xml
+    Integer updateBookById(BookInfo bookInfo);
 }

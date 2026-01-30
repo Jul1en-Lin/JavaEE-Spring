@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>添加图书 - 图书管理系统</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #66BB6A;
+            --primary-dark: #43A047;
+            --bg-gradient-start: #E0F7FA;
+            --bg-gradient-end: #F1F8E9;
+            --text-color: #2c3e50;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: auto;
+            /* Allow scrolling if content is tall */
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Animated Background Elements - Copied from login.html */
+        .leaf {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: rgba(102, 187, 106, 0.2);
+            border-radius: 50% 0 50% 0;
+            animation: float 15s infinite linear;
+            z-index: 0;
+        }
+
+        .leaf:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            animation-duration: 20s;
+        }
+
+        .leaf:nth-child(2) {
+            top: 20%;
+            right: 20%;
+            width: 60px;
+            height: 60px;
+            animation-duration: 18s;
+            animation-delay: -5s;
+        }
+
+        .leaf:nth-child(3) {
+            bottom: 15%;
+            left: 20%;
+            width: 100px;
+            height: 100px;
+            animation-duration: 25s;
+            animation-delay: -10s;
+        }
+
+        .leaf:nth-child(4) {
+            bottom: 10%;
+            right: 10%;
+            width: 70px;
+            height: 70px;
+            animation-duration: 22s;
+            animation-delay: -2s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            50% {
+                transform: translate(20px, 40px) rotate(180deg);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+
+        /* Form Card */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h2 {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-size: 15px;
+            color: #333;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            background: #fff;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 4px rgba(102, 187, 106, 0.1);
+        }
+
+        select.form-input {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8.825L1.175 4 2.238 2.938 6 6.7l3.763-3.763L10.825 4z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, var(--primary-green), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(67, 160, 71, 0.3);
+            margin-top: 10px;
+            font-family: inherit;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(67, 160, 71, 0.4);
+        }
+
+        .btn-back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .btn-back:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Error/Success Message */
+        #msg-box {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+            text-align: center;
+        }
+
+        .success {
+            background-color: rgba(102, 187, 106, 0.15);
+            color: #2E7D32;
+        }
+
+        .error {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #d32f2f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Decorative Background -->
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h2>添加新书</h2>
+                <p>请输入详细信息以更新库存</p>
+            </div>
+
+            <form id="addBookForm">
+                <div class="form-group">
+                    <label for="bookName">书名</label>
+                    <input type="text" id="bookName" name="bookName" class="form-input" placeholder="请输入书名" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="author">作者</label>
+                    <input type="text" id="author" name="author" class="form-input" placeholder="请输入作者" required>
+                </div>
+
+                <div style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="count">数量</label>
+                        <input type="number" id="count" name="count" class="form-input" placeholder="0" min="0"
+                            required>
+                    </div>
+
+                    <div class="form-group" style="flex: 1;">
+                        <label for="price">价格</label>
+                        <input type="number" id="price" name="price" class="form-input" placeholder="0.00" min="0"
+                            step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="publish">出版社</label>
+                    <input type="text" id="publish" name="publish" class="form-input" placeholder="请输入出版社" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">状态</label>
+                    <select id="status" name="status" class="form-input" required>
+                        <option value="1">可借阅</option>
+                        <option value="2">不可借阅</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">添加图书</button>
+
+                <div id="msg-box"></div>
+
+                <a href="book_list.html" class="btn-back">取消并返回列表</a>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('addBookForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            // Convert to URLSearchParams for x-www-form-urlencoded default of Spring MVC if needed, or FormData works for multipart
+            // Controller signature is `addBook(BookInfo bookInfo)`. Spring usually handles parameter binding from standard form post or params.
+            // Using URLSearchParams to be safe with standard form submission binding.
+            const params = new URLSearchParams(formData);
+
+            const btn = document.querySelector('.btn-submit');
+            const originalBtnText = btn.textContent;
+            const msgBox = document.getElementById('msg-box');
+
+            // Loading state
+            btn.textContent = '添加中...';
+            btn.disabled = true;
+            msgBox.style.display = 'none';
+            msgBox.className = '';
+
+            fetch('/book/addBook', {
+                method: 'POST',
+                body: params
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.text().then(text => { throw new Error(text || 'Network error') });
+                    }
+                    return response.text(); // Return type is String "添加成功" or "添加失败"
+                })
+                .then(data => {
+                    // Check if response contains "登录" (Login) to detect redirect to login page if session expired
+                    // But since we are not fully handling auth on client side here, we just check success string
+                    if (data && data.includes('添加成功')) {
+                        showMsg('图书添加成功！', 'success');
+                        setTimeout(() => {
+                            window.location.href = 'book_list.html';
+                        }, 1000);
+                    } else if (data && data.includes('添加失败')) {
+                        showMsg('添加失败，请检查输入。', 'error');
+                        resetBtn();
+                    } else {
+                        // Might be an error page or login page
+                        showMsg('意外响应，请确保您已登录。', 'error');
+                        resetBtn();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showMsg('发生错误，请重试。', 'error');
+                    resetBtn();
+                });
+
+            function resetBtn() {
+                btn.textContent = originalBtnText;
+                btn.disabled = false;
+            }
+
+            function showMsg(text, type) {
+                msgBox.textContent = text;
+                msgBox.className = type;
+                msgBox.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>

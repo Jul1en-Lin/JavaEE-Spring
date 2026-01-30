@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Library System</title>
+    <title>登录 - 图书管理系统</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -254,30 +254,29 @@
     <div class="login-container">
         <div class="login-card">
             <div class="login-header">
-                <h2>Welcome Back</h2>
-                <p>Enjoy your summer reading journey</p>
+                <h2>欢迎回来</h2>
+                <p>开启您的阅读之旅</p>
             </div>
 
             <form id="loginForm">
                 <div class="form-group">
-                    <label for="name">Username</label>
-                    <input type="text" id="name" name="name" class="form-input" placeholder="Enter your username"
-                        required>
+                    <label for="name">用户名</label>
+                    <input type="text" id="name" name="name" class="form-input" placeholder="请输入用户名" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" class="form-input"
-                        placeholder="Enter your password" required>
+                    <label for="password">密码</label>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="请输入密码"
+                        required>
                 </div>
 
-                <button type="submit" class="btn-login">Sign In</button>
+                <button type="submit" class="btn-login">登录</button>
 
                 <div id="error-msg"></div>
             </form>
 
             <div class="footer-text">
-                <p>Library Management System &copy; 2025</p>
+                <p>图书管理系统 &copy; 2025</p>
             </div>
         </div>
     </div>
@@ -292,7 +291,7 @@
             const originalBtnText = btn.textContent;
 
             // Loading state
-            btn.textContent = 'Signing In...';
+            btn.textContent = '登录中...';
             btn.disabled = true;
             hideError();
 
@@ -308,13 +307,13 @@
                             window.location.href = 'book_list.html';
                         }, 500);
                     } else {
-                        showError('Login failed. Please check your credentials.');
+                        showError('登录失败，请检查您的凭证。');
                         resetBtn();
                     }
                 })
                 .catch(error => {
                     console.error('Error:', error);
-                    showError('An error occurred. Please try again.');
+                    showError('发生错误，请重试。');
                     resetBtn();
                 });
 

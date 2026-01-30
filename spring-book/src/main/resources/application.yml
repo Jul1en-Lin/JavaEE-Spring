@@ -10,6 +10,7 @@ mybatis:
   configuration:
     map-underscore-to-camel-case: true #配置驼峰自动转换
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl #打印sql语句
+  mapper-locations: classpath:mapper/**Mapper.xml # mybatis.xml形式的存放位置
 # 设置日志文件的文件名
 logging:
   file:

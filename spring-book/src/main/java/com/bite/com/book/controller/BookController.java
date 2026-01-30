@@ -1,6 +1,8 @@
 package com.bite.com.book.controller;
 
 import com.bite.com.book.entity.BookInfo;
+import com.bite.com.book.entity.Page;
+import com.bite.com.book.entity.PageResult;
 import com.bite.com.book.service.BookService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,4 +61,33 @@ public class BookController {
         boolean result = bookService.addBook(bookInfo);
         return result ? "添加成功" : "添加失败";
     }
+
+    @RequestMapping("/queryBookById")
+    public BookInfo queryBookById(Integer id) {
+        log.info("根据id查询图书，id:{}",id);
+        if (id == null || id < 0) return null;
+        return bookService.queryBookById(id);
+    }
+
+    /**
+     * @return 图书分页数据
+     */
+    @RequestMapping("/getListByPage")
+    public PageResult getListByPage(Page pageRequest) {
+        log.info("获取每一页信息, pageRequest: {}",pageRequest.toString());
+        // TODO 验证登录信息
+        return bookService.getListByPage(pageRequest);
+    }
+
+    @RequestMapping("/updateBook")
+    public String updateBook(BookInfo bookInfo) {
+        log.info("更新图书");
+        if (bookInfo == null) {
+            log.error("图书参数有误不存在");
+            return "更新失败";
+        }
+        int updatedBook = bookService.updateBook(bookInfo);
+        return updatedBook == 0 ? "更新失败" : "更新成功";
+    }
+
 }

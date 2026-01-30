@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Library Inventory - Summer Edition</title>
+    <title>图书列表 - 夏季版</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -298,24 +298,24 @@
 <body>
 
     <nav>
-        <div class="logo">Library System</div>
+        <div class="logo">图书管理系统</div>
         <div class="nav-links">
-            <a href="login1.html">Logout</a>
+            <a href="login1.html">注销</a>
         </div>
     </nav>
 
     <main>
         <div class="page-header">
             <div class="page-title">
-                <h1>Library Inventory</h1>
-                <p>Summer Collection 2025</p>
+                <h1>图书列表</h1>
+                <p>2025 夏季藏书</p>
             </div>
             <div class="toolbar">
-                <button class="btn btn-primary" onclick="alert('Batch processing feature coming soon!')">
-                    <span>+</span> Add Book
+                <button class="btn btn-primary" onclick="window.location.href='book_add.html'">
+                    <span>+</span> 添加图书
                 </button>
                 <button class="btn btn-danger" onclick="processSelected()">
-                    Batch Delete
+                    批量删除
                 </button>
             </div>
         </div>
@@ -329,13 +329,13 @@
                                 <input type="checkbox" id="selectAll" onclick="toggleAll(this)">
                             </div>
                         </th>
-                        <th>ID</th>
-                        <th>Title</th>
-                        <th>Author</th>
-                        <th>Quantity</th>
-                        <th>Price</th>
-                        <th>Publisher</th>
-                        <th>Status</th>
+                        <th>编号</th>
+                        <th>书名</th>
+                        <th>作者</th>
+                        <th>数量</th>
+                        <th>价格</th>
+                        <th>出版社</th>
+                        <th>状态</th>
                     </tr>
                 </thead>
                 <tbody id="bookTableBody">
@@ -374,7 +374,7 @@
                     console.error('Error fetching books:', error);
                     // For demo purposes if backend fails, we might want to show empty state or error
                     // But sticking to original logic of alert
-                    alert('Failed to load books. Please try again later.');
+                    alert('加载图书失败，请稍后重试。');
                 });
         }
 
@@ -383,30 +383,31 @@
             tbody.innerHTML = '';
 
             if (!books || books.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 30px;">No books found.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 30px;">未找到相关图书。</td></tr>';
                 return;
             }
 
             books.forEach(book => {
                 const tr = document.createElement('tr');
 
-                // Assuming statusCN is the field from backend as per original file
-                const isAvailable = book.statusCN === '可借阅';
+                // 根据 status 字段判断借阅状态：1=可借阅，其他=不可借阅
+                const isAvailable = book.status === 1;
                 const statusClass = isAvailable ? 'status-available' : 'status-unavailable';
+                const statusText = isAvailable ? '可借阅' : '不可借阅';
 
                 tr.innerHTML = `
                     <td>
                         <div class="checkbox-wrapper">
-                            <input type="checkbox" class="book-checkbox" value="${book.bookId}">
+                            <input type="checkbox" class="book-checkbox" value="${book.id}">
                         </div>
                     </td>
-                    <td style="font-weight: 500;">#${book.bookId}</td>
+                    <td style="font-weight: 500;">#${book.id}</td>
                     <td style="font-weight: 600; color: #2c3e50;">${book.bookName}</td>
                     <td>${book.author}</td>
-                    <td>${book.num}</td>
+                    <td>${book.count}</td>
                     <td>$${book.price}</td>
                     <td>${book.publish}</td>
-                    <td><span class="status-badge ${statusClass}">${book.statusCN}</span></td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -420,10 +421,10 @@
         function processSelected() {
             const selected = Array.from(document.querySelectorAll('.book-checkbox:checked')).map(cb => cb.value);
             if (selected.length === 0) {
-                alert('Please select at least one book.');
+                alert('请至少选择一本书。');
                 return;
             }
-            alert(`Selected Book IDs: ${selected.join(', ')}\n(Backend integration required for actual deletion)`);
+            alert(`选中的图书ID: ${selected.join(', ')}\n(需要后端集成才能进行实际删除)`);
         }
     </script>
 </body>

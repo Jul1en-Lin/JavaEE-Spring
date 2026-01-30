@@ -16,7 +16,7 @@ public class BookInfo {
     private Integer count; // 书本数量
     private BigDecimal price; // 价格
     private String publish; // 发版日期
-    private Integer status; // 借阅状态 1-可借阅   2-不可借阅
+    private Integer status; // 借阅状态: 0-已删除 1-可借阅 2-不可借阅
     private String statusCN;
     private Date createTime;
     private Date updateTime;
