@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
@@ -90,4 +91,21 @@ public class BookController {
         return updatedBook == 0 ? "更新失败" : "更新成功";
     }
 
+    @RequestMapping("/deleteBook")
+    public String deleteBook(Integer bookId) {
+        log.info("删除图书");
+        if (bookId == null || bookId < 0) {
+            log.error("图书参数有误不存在");
+            return "删除错误";
+        }
+        int deleteBook = bookService.deleteBook(bookId);
+        return deleteBook == 0 ? "删除失败" : "更新成功";
+    }
+
+    // 批量删除
+    @RequestMapping("/batchDeleteBook")
+    public String batchDeleteBook(@RequestParam List<Integer> bookIds) {
+        log.info("批量删除图书,ids:{}",bookIds);
+        return bookService.batchDeleteBook(bookIds);
+    }
 }

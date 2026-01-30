@@ -33,4 +33,7 @@ public interface BookMapper {
 
     // 使用动态sql，在resources/mapper/BookMapper.xml
     Integer updateBookById(BookInfo bookInfo);
+
+    // 动态sql
+    void batchDeleteBook(List<Integer> bookIds);
 }

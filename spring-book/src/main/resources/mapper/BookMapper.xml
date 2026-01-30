@@ -25,4 +25,12 @@
         </set>
         where id = #{id}
     </update>
+    <update id="batchDeleteBook">
+        update book_info
+        set status = 0
+        where id in
+        <foreach collection="bookIds" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </update>
 </mapper>

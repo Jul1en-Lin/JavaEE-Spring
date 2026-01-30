@@ -98,4 +98,29 @@ public class BookService {
         }
         return result == null ? 0 : result;
     }
+
+    // 逻辑删除——将status设为0
+    public Integer deleteBook(Integer bookId) {
+        Integer result = null;
+        try {
+            BookInfo bookInfo = new BookInfo();
+            bookInfo.setId(bookId);
+            bookInfo.setStatus(0);
+            // 同步数据库
+            result = bookMapper.updateBookById(bookInfo);
+        } catch (Exception e) {
+            log.error("图书删除失败,e:", e);
+        }
+        return result == null ? 0 : result;
+    }
+
+    public String batchDeleteBook(List<Integer> bookIds) {
+        try {
+            bookMapper.batchDeleteBook(bookIds);
+        } catch (RuntimeException e) {
+            log.error("图书批量删除有误");
+            return "图书批量删除有误";
+        }
+        return "";// 删除成功
+    }
 }
