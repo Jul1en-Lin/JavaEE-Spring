@@ -28,7 +28,7 @@ public interface BookMapper {
     @Select("select * from book_info where status != 0 limit #{offset},#{pageSize}")
     List<BookInfo> getListByPage(Page page);
 
-    @Select("select count(1) book_info where status != 0")
+    @Select("select count(1) from book_info where status != 0")
     Integer count();
 
     // 使用动态sql，在resources/mapper/BookMapper.xml

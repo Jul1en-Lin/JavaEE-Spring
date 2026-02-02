@@ -254,11 +254,22 @@
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
         }
 
-        .page-btn:hover,
+        .page-btn:hover:not(.disabled),
         .page-btn.active {
             background: var(--primary-green);
             color: white;
             transform: scale(1.1);
+        }
+
+        .page-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .page-info {
+            color: #666;
+            font-size: 14px;
+            margin-right: 15px;
         }
 
         /* Responsive */
@@ -343,37 +354,45 @@
                 </tbody>
             </table>
 
-            <div class="pagination">
-                <div class="page-btn">&lt;</div>
-                <div class="page-btn active">1</div>
-                <div class="page-btn">2</div>
-                <div class="page-btn">3</div>
-                <div class="page-btn">&gt;</div>
+            <div class="pagination" id="pagination">
+                <!-- 分页按钮将由JavaScript动态生成 -->
             </div>
         </div>
     </main>
 
     <script>
+        // 分页状态变量
+        let currentPage = 1;
+        const pageSize = 10;
+        let totalCount = 0;
+        let totalPages = 0;
+
         document.addEventListener('DOMContentLoaded', () => {
-            loadBooks();
+            loadBooks(currentPage);
         });
 
-        function loadBooks() {
-            // Using absolute path to ensure it hits the backend correctly
-            fetch('/book/getList', {
-                method: 'POST'
+        function loadBooks(page) {
+            currentPage = page;
+
+            // 调用后端分页API
+            fetch(`/book/getListByPage?currentPage=${page}&pageSize=${pageSize}`, {
+                method: 'GET'
             })
                 .then(response => {
                     if (!response.ok) throw new Error('Network response was not ok');
                     return response.json();
                 })
                 .then(data => {
-                    renderTable(data);
+                    // data 包含 count (总记录数) 和 result (当前页图书列表)
+                    totalCount = data.count;
+                    totalPages = Math.ceil(totalCount / pageSize);
+                    renderTable(data.result);
+                    renderPagination();
+                    // 重置全选框
+                    document.getElementById('selectAll').checked = false;
                 })
                 .catch(error => {
                     console.error('Error fetching books:', error);
-                    // For demo purposes if backend fails, we might want to show empty state or error
-                    // But sticking to original logic of alert
                     alert('加载图书失败，请稍后重试。');
                 });
         }
@@ -393,19 +412,20 @@
                 // 根据 status 字段判断借阅状态：1=可借阅，其他=不可借阅
                 const isAvailable = book.status === 1;
                 const statusClass = isAvailable ? 'status-available' : 'status-unavailable';
-                const statusText = isAvailable ? '可借阅' : '不可借阅';
+                // 使用后端返回的statusCN，如果没有则前端判断
+                const statusText = book.statusCN || (isAvailable ? '可借阅' : '不可借阅');
 
                 tr.innerHTML = `
                     <td>
                         <div class="checkbox-wrapper">
-                            <input type="checkbox" class="book-checkbox" value="${book.id}">
+                            <input type="checkbox" class="book-checkbox" value="${book.id}" onchange="updateSelectAllState()">
                         </div>
                     </td>
                     <td style="font-weight: 500;">#${book.id}</td>
                     <td style="font-weight: 600; color: #2c3e50;">${book.bookName}</td>
                     <td>${book.author}</td>
                     <td>${book.count}</td>
-                    <td>$${book.price}</td>
+                    <td>¥${book.price}</td>
                     <td>${book.publish}</td>
                     <td><span class="status-badge ${statusClass}">${statusText}</span></td>
                 `;
@@ -413,18 +433,147 @@
             });
         }
 
+        function renderPagination() {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+
+            if (totalPages <= 0) return;
+
+            // 显示分页信息
+            const pageInfo = document.createElement('span');
+            pageInfo.className = 'page-info';
+            pageInfo.textContent = `共 ${totalCount} 条记录，第 ${currentPage}/${totalPages} 页`;
+            pagination.appendChild(pageInfo);
+
+            // 上一页按钮
+            const prevBtn = document.createElement('div');
+            prevBtn.className = `page-btn ${currentPage === 1 ? 'disabled' : ''}`;
+            prevBtn.innerHTML = '&lt;';
+            prevBtn.onclick = () => {
+                if (currentPage > 1) goToPage(currentPage - 1);
+            };
+            pagination.appendChild(prevBtn);
+
+            // 计算显示的页码范围（最多显示5个页码）
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, startPage + 4);
+
+            // 调整起始页，确保显示5个页码（如果总页数足够）
+            if (endPage - startPage < 4) {
+                startPage = Math.max(1, endPage - 4);
+            }
+
+            // 如果起始页不是1，显示第一页和省略号
+            if (startPage > 1) {
+                const firstBtn = document.createElement('div');
+                firstBtn.className = 'page-btn';
+                firstBtn.textContent = '1';
+                firstBtn.onclick = () => goToPage(1);
+                pagination.appendChild(firstBtn);
+
+                if (startPage > 2) {
+                    const dots = document.createElement('span');
+                    dots.textContent = '...';
+                    dots.style.padding = '0 8px';
+                    dots.style.color = '#666';
+                    pagination.appendChild(dots);
+                }
+            }
+
+            // 页码按钮
+            for (let i = startPage; i <= endPage; i++) {
+                const pageBtn = document.createElement('div');
+                pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.onclick = () => goToPage(i);
+                pagination.appendChild(pageBtn);
+            }
+
+            // 如果结束页不是最后一页，显示省略号和最后一页
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    const dots = document.createElement('span');
+                    dots.textContent = '...';
+                    dots.style.padding = '0 8px';
+                    dots.style.color = '#666';
+                    pagination.appendChild(dots);
+                }
+
+                const lastBtn = document.createElement('div');
+                lastBtn.className = 'page-btn';
+                lastBtn.textContent = totalPages;
+                lastBtn.onclick = () => goToPage(totalPages);
+                pagination.appendChild(lastBtn);
+            }
+
+            // 下一页按钮
+            const nextBtn = document.createElement('div');
+            nextBtn.className = `page-btn ${currentPage === totalPages ? 'disabled' : ''}`;
+            nextBtn.innerHTML = '&gt;';
+            nextBtn.onclick = () => {
+                if (currentPage < totalPages) goToPage(currentPage + 1);
+            };
+            pagination.appendChild(nextBtn);
+        }
+
+        function goToPage(page) {
+            if (page < 1 || page > totalPages || page === currentPage) return;
+            loadBooks(page);
+        }
+
         function toggleAll(source) {
             const checkboxes = document.querySelectorAll('.book-checkbox');
             checkboxes.forEach(cb => cb.checked = source.checked);
         }
 
+        function updateSelectAllState() {
+            const checkboxes = document.querySelectorAll('.book-checkbox');
+            const checkedBoxes = document.querySelectorAll('.book-checkbox:checked');
+            const selectAll = document.getElementById('selectAll');
+
+            if (checkboxes.length === 0) {
+                selectAll.checked = false;
+                selectAll.indeterminate = false;
+            } else if (checkedBoxes.length === 0) {
+                selectAll.checked = false;
+                selectAll.indeterminate = false;
+            } else if (checkedBoxes.length === checkboxes.length) {
+                selectAll.checked = true;
+                selectAll.indeterminate = false;
+            } else {
+                selectAll.checked = false;
+                selectAll.indeterminate = true;
+            }
+        }
+
         function processSelected() {
-            const selected = Array.from(document.querySelectorAll('.book-checkbox:checked')).map(cb => cb.value);
+            const selected = Array.from(document.querySelectorAll('.book-checkbox:checked')).map(cb => parseInt(cb.value));
             if (selected.length === 0) {
                 alert('请至少选择一本书。');
                 return;
             }
-            alert(`选中的图书ID: ${selected.join(', ')}\n(需要后端集成才能进行实际删除)`);
+
+            if (!confirm(`确定要删除选中的 ${selected.length} 本图书吗？`)) {
+                return;
+            }
+
+            // 调用批量删除API
+            fetch('/book/batchDeleteBook?' + selected.map(id => `bookIds=${id}`).join('&'), {
+                method: 'POST'
+            })
+                .then(response => response.text())
+                .then(result => {
+                    if (result === '') {
+                        alert('删除成功！');
+                        loadBooks(currentPage); // 刷新当前页
+                    } else {
+                        alert('删除失败：' + result);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error deleting books:', error);
+                    alert('删除失败，请稍后重试。');
+                });
         }
     </script>
 </body>

@@ -71,12 +71,13 @@ public class BookController {
     }
 
     /**
+     * 后端分页功能
      * @return 图书分页数据
      */
     @RequestMapping("/getListByPage")
     public PageResult getListByPage(Page pageRequest) {
         log.info("获取每一页信息, pageRequest: {}",pageRequest.toString());
-        // TODO 验证登录信息
+        // TODO 验证登录信息 / 参数不合法
         return bookService.getListByPage(pageRequest);
     }
 
