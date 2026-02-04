@@ -100,21 +100,21 @@
             }
         }
 
-        .page-header {
+        .pageRequest-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
             margin-bottom: 30px;
         }
 
-        .page-title h1 {
+        .pageRequest-title h1 {
             font-size: 2.5rem;
             font-weight: 600;
             color: var(--text-color);
             margin-bottom: 5px;
         }
 
-        .page-title p {
+        .pageRequest-title p {
             color: #666;
             font-size: 0.95rem;
         }
@@ -238,7 +238,7 @@
             align-items: center;
         }
 
-        .page-btn {
+        .pageRequest-btn {
             width: 36px;
             height: 36px;
             display: flex;
@@ -254,19 +254,19 @@
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
         }
 
-        .page-btn:hover:not(.disabled),
-        .page-btn.active {
+        .pageRequest-btn:hover:not(.disabled),
+        .pageRequest-btn.active {
             background: var(--primary-green);
             color: white;
             transform: scale(1.1);
         }
 
-        .page-btn.disabled {
+        .pageRequest-btn.disabled {
             opacity: 0.5;
             cursor: not-allowed;
         }
 
-        .page-info {
+        .pageRequest-info {
             color: #666;
             font-size: 14px;
             margin-right: 15px;
@@ -282,7 +282,7 @@
                 padding: 20px;
             }
 
-            .page-header {
+            .pageRequest-header {
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 15px;
@@ -316,8 +316,8 @@
     </nav>
 
     <main>
-        <div class="page-header">
-            <div class="page-title">
+        <div class="pageRequest-header">
+            <div class="pageRequest-title">
                 <h1>图书列表</h1>
                 <p>2025 夏季藏书</p>
             </div>
@@ -371,11 +371,11 @@
             loadBooks(currentPage);
         });
 
-        function loadBooks(page) {
-            currentPage = page;
+        function loadBooks(pageRequest) {
+            currentPage = pageRequest;
 
             // 调用后端分页API
-            fetch(`/book/getListByPage?currentPage=${page}&pageSize=${pageSize}`, {
+            fetch(`/book/getListByPage?currentPage=${pageRequest}&pageSize=${pageSize}`, {
                 method: 'GET'
             })
                 .then(response => {
@@ -441,13 +441,13 @@
 
             // 显示分页信息
             const pageInfo = document.createElement('span');
-            pageInfo.className = 'page-info';
+            pageInfo.className = 'pageRequest-info';
             pageInfo.textContent = `共 ${totalCount} 条记录，第 ${currentPage}/${totalPages} 页`;
             pagination.appendChild(pageInfo);
 
             // 上一页按钮
             const prevBtn = document.createElement('div');
-            prevBtn.className = `page-btn ${currentPage === 1 ? 'disabled' : ''}`;
+            prevBtn.className = `pageRequest-btn ${currentPage === 1 ? 'disabled' : ''}`;
             prevBtn.innerHTML = '&lt;';
             prevBtn.onclick = () => {
                 if (currentPage > 1) goToPage(currentPage - 1);
@@ -466,7 +466,7 @@
             // 如果起始页不是1，显示第一页和省略号
             if (startPage > 1) {
                 const firstBtn = document.createElement('div');
-                firstBtn.className = 'page-btn';
+                firstBtn.className = 'pageRequest-btn';
                 firstBtn.textContent = '1';
                 firstBtn.onclick = () => goToPage(1);
                 pagination.appendChild(firstBtn);
@@ -483,7 +483,7 @@
             // 页码按钮
             for (let i = startPage; i <= endPage; i++) {
                 const pageBtn = document.createElement('div');
-                pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.className = `pageRequest-btn ${i === currentPage ? 'active' : ''}`;
                 pageBtn.textContent = i;
                 pageBtn.onclick = () => goToPage(i);
                 pagination.appendChild(pageBtn);
@@ -500,7 +500,7 @@
                 }
 
                 const lastBtn = document.createElement('div');
-                lastBtn.className = 'page-btn';
+                lastBtn.className = 'pageRequest-btn';
                 lastBtn.textContent = totalPages;
                 lastBtn.onclick = () => goToPage(totalPages);
                 pagination.appendChild(lastBtn);
@@ -508,7 +508,7 @@
 
             // 下一页按钮
             const nextBtn = document.createElement('div');
-            nextBtn.className = `page-btn ${currentPage === totalPages ? 'disabled' : ''}`;
+            nextBtn.className = `pageRequest-btn ${currentPage === totalPages ? 'disabled' : ''}`;
             nextBtn.innerHTML = '&gt;';
             nextBtn.onclick = () => {
                 if (currentPage < totalPages) goToPage(currentPage + 1);
@@ -516,9 +516,9 @@
             pagination.appendChild(nextBtn);
         }
 
-        function goToPage(page) {
-            if (page < 1 || page > totalPages || page === currentPage) return;
-            loadBooks(page);
+        function goToPage(pageRequest) {
+            if (pageRequest < 1 || pageRequest > totalPages || pageRequest === currentPage) return;
+            loadBooks(pageRequest);
         }
 
         function toggleAll(source) {

@@ -1,7 +1,7 @@
 package com.bite.com.book.mapper;
 
 import com.bite.com.book.entity.BookInfo;
-import com.bite.com.book.entity.Page;
+import com.bite.com.book.entity.PageRequest;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
@@ -26,7 +26,7 @@ public interface BookMapper {
     BookInfo queryBookById(Integer id);
 
     @Select("select * from book_info where status != 0 limit #{offset},#{pageSize}")
-    List<BookInfo> getListByPage(Page page);
+    List<BookInfo> getListByPage(PageRequest pageRequest);
 
     @Select("select count(1) from book_info where status != 0")
     Integer count();

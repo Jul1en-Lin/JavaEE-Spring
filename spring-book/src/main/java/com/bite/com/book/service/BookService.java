@@ -1,7 +1,7 @@
 package com.bite.com.book.service;
 
 import com.bite.com.book.entity.BookInfo;
-import com.bite.com.book.entity.Page;
+import com.bite.com.book.entity.PageRequest;
 import com.bite.com.book.entity.PageResult;
 import com.bite.com.book.mapper.BookMapper;
 import lombok.extern.slf4j.Slf4j;
@@ -69,7 +69,7 @@ public class BookService {
         return result;
     }
 
-    public PageResult getListByPage(Page pageRequest) {
+    public PageResult getListByPage(PageRequest pageRequest) {
         int count = bookMapper.count();
         List<BookInfo> bookInfos = bookMapper.getListByPage(pageRequest);
         // 处理statusCN 0-已删除 1-可借阅 2-不可借阅

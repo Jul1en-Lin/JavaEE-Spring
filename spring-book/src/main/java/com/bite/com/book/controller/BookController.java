@@ -1,20 +1,17 @@
 package com.bite.com.book.controller;
 
 import com.bite.com.book.entity.BookInfo;
-import com.bite.com.book.entity.Page;
+import com.bite.com.book.entity.PageRequest;
 import com.bite.com.book.entity.PageResult;
+import com.bite.com.book.entity.Result;
 import com.bite.com.book.service.BookService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 @Slf4j
 @RestController
@@ -68,17 +65,21 @@ public class BookController {
         log.info("根据id查询图书，id:{}",id);
         if (id == null || id < 0) return null;
         return bookService.queryBookById(id);
+
     }
 
     /**
      * 后端分页功能
-     * @return 图书分页数据
+     * @return 图书分页数据，使用 Result 包装响应，包含 code 状态码和 data 数据
      */
     @RequestMapping("/getListByPage")
-    public PageResult getListByPage(Page pageRequest) {
+    public Result<PageResult> getListByPage(PageRequest pageRequest) {
         log.info("获取每一页信息, pageRequest: {}",pageRequest.toString());
-        // TODO 验证登录信息 / 参数不合法
-        return bookService.getListByPage(pageRequest);
+
+        PageResult pageResult = bookService.getListByPage(pageRequest);
+        // Result 用于统一封装响应格式，code 状态码供前端判断请求结果
+        // TODO 登录验证逻辑应在拦截器或过滤器中实现，此处仅返回数据
+        return Result.success(pageResult);
     }
 
     @RequestMapping("/updateBook")

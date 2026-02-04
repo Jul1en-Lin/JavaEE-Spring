@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+
 @RestController
 @RequestMapping("/user")
 public class UserController {
@@ -20,10 +21,10 @@ public class UserController {
         if (!StringUtils.hasLength(name)
             || !StringUtils.hasLength(password)) return false;
 
-        // TODO 登录成功后设置session
+        // 登录成功后设置session,service层实现
 //        if (result) {
 //            session.setAttribute("USER_SESSION",name);
 //        }
-        return userService.checkPassword(name,password);
+        return userService.checkPassword(name,password,session);
     }
 }
