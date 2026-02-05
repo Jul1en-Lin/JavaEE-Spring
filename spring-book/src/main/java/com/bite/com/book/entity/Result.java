@@ -20,4 +20,12 @@ public class Result<T> {
         result.setData(data);
         return result;
     }
+
+    public static <T> Result<T> unLogin(){
+        Result<T> result= new Result<T>();
+        result.setCode(ResultCodeEnum.UNLOGIN.getCode());
+        result.setErrMsg(ResultCodeEnum.UNLOGIN.getMessage());
+        return result;
+    }
+
 }
