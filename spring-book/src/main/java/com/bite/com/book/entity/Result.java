@@ -28,4 +28,10 @@ public class Result<T> {
         return result;
     }
 
+    public static <T> Result<T> fail(String errMsg) {
+        Result<T> result = new Result<>();
+        result.setCode(ResultCodeEnum.FAIL.getCode());
+        result.setErrMsg(errMsg);
+        return result;
+    }
 }

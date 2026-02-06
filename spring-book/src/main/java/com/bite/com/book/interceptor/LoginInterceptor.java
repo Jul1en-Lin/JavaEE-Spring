@@ -29,10 +29,6 @@ public class LoginInterceptor implements HandlerInterceptor {
         this.objectMapper = objectMapper;
     }
 
-    /**
-     * false：拦截
-     * true: 放行
-     */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         log.info("目标方法执行前执行");
@@ -49,9 +45,9 @@ public class LoginInterceptor implements HandlerInterceptor {
             // 记得清缓存并关闭
             outputStream.flush();
             outputStream.close();
-            return false;
+            return false; // false：拦截
         }
-        return true;
+        return true; // true: 放行
     }
     @Override
     public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
