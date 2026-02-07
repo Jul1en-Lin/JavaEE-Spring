@@ -17,7 +17,6 @@ public class ResponseAdvice implements ResponseBodyAdvice {
     @Autowired
     private ObjectMapper objectMapper;
 
-
     // 1. 判断哪些接口需要包装
     // true: 需要处理，交给beforeBodyWrite
     // false: 我鸟都不鸟你

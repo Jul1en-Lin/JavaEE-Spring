@@ -30,6 +30,4 @@ public class ExceptionAdvice {
         log.error("发生空指针, e:{}", e.getMessage());
         return Result.fail("发生空指针异常");
     }
-
-
 }

@@ -10,9 +10,9 @@ import java.util.List;
 @Data
 public class PageResult<T extends BookInfo> {
     private Integer count; // 返回总页数
-    private List<BookInfo> result; // 表示当前页的记录列表
+    private List<T> result; // 表示当前页的记录列表
 
-    public PageResult(Integer count, List<BookInfo> result) {
+    public PageResult(Integer count, List<T> result) {
         this.count = count;
         this.result = result;
     }

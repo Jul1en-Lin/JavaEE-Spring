@@ -23,7 +23,7 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addInterceptor(loginInterceptor)
                 .addPathPatterns("/**")
                 .excludePathPatterns(
-//                        "/test/**",
+                        "/test/**",
                         "/user/login",
                         "/**/*.html",
                         "/css/**",

@@ -21,7 +21,7 @@
                 status = #{status},
             </if>
             <if test="publish!=null">
-                publish = #{publish}
+                publish = #{publish},
             </if>
         </set>
         where id = #{id}

@@ -101,7 +101,7 @@ public class BookController {
             return "删除错误";
         }
         int deleteBook = bookService.deleteBook(bookId);
-        return deleteBook == 0 ? "删除失败" : "更新成功";
+        return deleteBook == 0 ? "删除失败" : "删除成功";
     }
 
     // 批量删除
