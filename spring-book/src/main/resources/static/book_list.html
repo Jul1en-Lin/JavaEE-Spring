@@ -378,12 +378,21 @@
             fetch(`/book/getListByPage?currentPage=${pageRequest}&pageSize=${pageSize}`, {
                 method: 'GET'
             })
-                .then(response => {
-                    if (!response.ok) throw new Error('Network response was not ok');
-                    return response.json();
-                })
-                .then(data => {
+                .then(response => response.json())
+                .then(result => {
+                    // 统一响应格式: {code, errMsg, data}
+                    // 检查是否未登录
+                    if (result.code === -1) {
+                        alert('请先登录');
+                        window.location.href = 'login.html';
+                        return;
+                    }
+                    if (result.code !== 200) {
+                        alert(result.errMsg || '加载失败');
+                        return;
+                    }
                     // data 包含 count (总记录数) 和 result (当前页图书列表)
+                    const data = result.data;
                     totalCount = data.count;
                     totalPages = Math.ceil(totalCount / pageSize);
                     renderTable(data.result);
@@ -393,7 +402,8 @@
                 })
                 .catch(error => {
                     console.error('Error fetching books:', error);
-                    alert('加载图书失败，请稍后重试。');
+                    // 解析 JSON 失败可能是未登录或网络错误，尝试跳转登录页
+                    window.location.href = 'login.html';
                 });
         }
 
@@ -561,13 +571,19 @@
             fetch('/book/batchDeleteBook?' + selected.map(id => `bookIds=${id}`).join('&'), {
                 method: 'POST'
             })
-                .then(response => response.text())
+                .then(response => response.json())
                 .then(result => {
-                    if (result === '') {
+                    // 统一响应格式: {code, errMsg, data}
+                    if (result.code === -1) {
+                        alert('请先登录');
+                        window.location.href = 'login.html';
+                        return;
+                    }
+                    if (result.code === 200) {
                         alert('删除成功！');
                         loadBooks(currentPage); // 刷新当前页
                     } else {
-                        alert('删除失败：' + result);
+                        alert('删除失败：' + (result.errMsg || result.data));
                     }
                 })
                 .catch(error => {

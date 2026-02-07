@@ -38,6 +38,7 @@ public class LoginInterceptor implements HandlerInterceptor {
         if (attribute == null || attribute.getId() <= 0) {
             // 给前端返回信息 便于判断
             response.setStatus(401); // 401 用户未登录
+            response.setContentType("application/json;charset=UTF-8"); // 设置响应类型为JSON
             ServletOutputStream outputStream = response.getOutputStream();
             Result<Object> objectResult = Result.unLogin();// 设置返回信息
             byte[] bytes = objectMapper.writeValueAsBytes(objectResult);

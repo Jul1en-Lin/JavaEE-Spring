@@ -317,33 +317,31 @@
                 method: 'POST',
                 body: params
             })
-                .then(response => {
-                    if (!response.ok) {
-                        return response.text().then(text => { throw new Error(text || 'Network error') });
+                .then(response => response.json())
+                .then(result => {
+                    // 统一响应格式: {code, errMsg, data}
+                    // 检查是否未登录
+                    if (result.code === -1) {
+                        showMsg('请先登录', 'error');
+                        setTimeout(() => {
+                            window.location.href = 'login.html';
+                        }, 1000);
+                        return;
                     }
-                    return response.text(); // Return type is String "添加成功" or "添加失败"
-                })
-                .then(data => {
-                    // Check if response contains "登录" (Login) to detect redirect to login page if session expired
-                    // But since we are not fully handling auth on client side here, we just check success string
-                    if (data && data.includes('添加成功')) {
+                    if (result.code === 200 && result.data && result.data.includes('添加成功')) {
                         showMsg('图书添加成功！', 'success');
                         setTimeout(() => {
                             window.location.href = 'book_list.html';
                         }, 1000);
-                    } else if (data && data.includes('添加失败')) {
-                        showMsg('添加失败，请检查输入。', 'error');
-                        resetBtn();
                     } else {
-                        // Might be an error page or login page
-                        showMsg('意外响应，请确保您已登录。', 'error');
+                        showMsg(result.errMsg || result.data || '添加失败，请检查输入。', 'error');
                         resetBtn();
                     }
                 })
                 .catch(error => {
                     console.error('Error:', error);
-                    showMsg('发生错误，请重试。', 'error');
-                    resetBtn();
+                    // 解析 JSON 失败可能是未登录或网络错误，尝试跳转登录页
+                    window.location.href = 'login.html';
                 });
 
             function resetBtn() {

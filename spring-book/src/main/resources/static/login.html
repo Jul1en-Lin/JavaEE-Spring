@@ -301,13 +301,14 @@
             })
                 .then(response => response.json())
                 .then(data => {
-                    if (data === true) {
+                    // 统一响应格式: {code, errMsg, data}
+                    if (data.code === 200 && data.data === true) {
                         // Success animation or delay could be added here
                         setTimeout(() => {
                             window.location.href = 'book_list.html';
                         }, 500);
                     } else {
-                        showError('登录失败，请检查您的凭证。');
+                        showError(data.errMsg || '登录失败，请检查您的凭证。');
                         resetBtn();
                     }
                 })
