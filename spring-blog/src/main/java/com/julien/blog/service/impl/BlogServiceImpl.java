@@ -1,0 +1,42 @@
+package com.julien.blog.service.impl;
+
+import com.julien.blog.entity.dataobject.BlogInfo;
+import com.julien.blog.entity.response.BlogInfoResponse;
+import com.julien.blog.mapper.BlogInfoMapper;
+import com.julien.blog.service.BlogService;
+import com.julien.blog.utils.BeanTransfer;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Stream;
+@Slf4j
+@Service
+public class BlogServiceImpl implements BlogService {
+    @Autowired
+    private BlogInfoMapper blogInfoMapper;
+    @Override
+    public List<BlogInfoResponse> getList(List<BlogInfo> blogInfos) {
+        // 非空判断
+        if (blogInfos == null || blogInfos.isEmpty()) return null;
+
+        // 获得blogInfos流 重新写入
+        Stream<BlogInfoResponse> stream = blogInfos.stream().map(blogInfo -> {
+            // 将BlogInfo类转换成BlogInfoResponse类 提取部分博客的信息显示返回前端
+            return BeanTransfer.transfer(blogInfo);
+        });
+        // 再把流转换成List
+//        return stream.collect(Collectors.toList()); // 返回的列表可修改
+        return stream.toList(); // 返回的列表不可修改，安全性更高
+    }
+
+    @Override
+    public BlogInfoResponse getBlogDetail(Integer blogId) {
+        BlogInfo blogInfo = blogInfoMapper.selectById(blogId);
+        log.info("blogInfo:{}",blogInfo);
+        if (blogInfo == null || blogInfo.getDeleteFlag() == 1)
+            return null;
+        return BeanTransfer.transfer(blogInfo);
+    }
+}
