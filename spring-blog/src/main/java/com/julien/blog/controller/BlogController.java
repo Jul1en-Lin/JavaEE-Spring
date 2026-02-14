@@ -7,6 +7,8 @@ import com.julien.blog.entity.response.BlogInfoResponse;
 import com.julien.blog.entity.response.Result;
 import com.julien.blog.mapper.BlogInfoMapper;
 import com.julien.blog.service.BlogService;
+import jakarta.annotation.Nonnull;
+import jakarta.validation.constraints.NotNull;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,8 +36,8 @@ public class BlogController {
     }
 
     @GetMapping("/getBlogDetail")
-    public BlogInfoResponse getBlogDetail(Integer blogId) {
-        if (blogId == null || blogId <= 0) return null;
+    public BlogInfoResponse getBlogDetail(@NotNull(message = "博客id不能为空") Integer blogId) {
+//        if (blogId == null || blogId <= 0) return null;
         return blogService.getBlogDetail(blogId);
     }
 }

@@ -1,4 +1,4 @@
-package com.julien.blog.utils;
+package com.julien.blog.common.utils;
 
 
 import com.julien.blog.entity.dataobject.BlogInfo;

@@ -4,7 +4,7 @@ import com.julien.blog.entity.dataobject.BlogInfo;
 import com.julien.blog.entity.response.BlogInfoResponse;
 import com.julien.blog.mapper.BlogInfoMapper;
 import com.julien.blog.service.BlogService;
-import com.julien.blog.utils.BeanTransfer;
+import com.julien.blog.common.utils.BeanTransfer;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
