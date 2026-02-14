@@ -33,16 +33,15 @@ public class JwtUtil {
 
     /**
      * 验证并解析 JWT Token
-     *
      * @param token 前端传来的 Token
      * @return 解析后的 userId，若校验失败返回 null
      */
-    public static String verifyAndGetUserId(String token) {
+    public static Map<String, Object> verifyAndGetUserId(String token) {
         try {
             // 如果 Token 篡改或过期，verify 方法会抛出异常
             DecodedJWT decodedJWT = VERIFIER.verify(token);
             Map<String, Object> map = decodedJWT.getClaim("userInfo").asMap();
-            return map.get("id").toString();
+            return map;
         } catch (JWTVerificationException e) {
             // 记录日志：校验失败 (过期或签名错误)
             log.warn("JWT验证失败: {}", e.getMessage());

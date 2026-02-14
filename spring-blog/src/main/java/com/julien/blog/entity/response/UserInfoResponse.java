@@ -7,7 +7,7 @@ import lombok.Data;
 import java.util.Date;
 
 /**
- * 返回部分用户信息
+ * 返回部分用户信息，用于博客详情页
  */
 @Data
 public class UserInfoResponse {

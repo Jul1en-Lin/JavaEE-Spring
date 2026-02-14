@@ -1,5 +1,8 @@
 package com.julien.blog.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.julien.blog.common.constants.Constants;
+import com.julien.blog.common.exception.BlogException;
 import com.julien.blog.entity.dataobject.BlogInfo;
 import com.julien.blog.entity.response.BlogInfoResponse;
 import com.julien.blog.mapper.BlogInfoMapper;
@@ -33,10 +36,19 @@ public class BlogServiceImpl implements BlogService {
 
     @Override
     public BlogInfoResponse getBlogDetail(Integer blogId) {
-        BlogInfo blogInfo = blogInfoMapper.selectById(blogId);
-        log.info("blogInfo:{}",blogInfo);
-        if (blogInfo == null || blogInfo.getDeleteFlag() == 1)
-            return null;
+        BlogInfo blogInfo = getBlogInfo(blogId);
         return BeanTransfer.transfer(blogInfo);
+    }
+
+
+    // 提取公共功能
+    public BlogInfo getBlogInfo(Integer blogId) {
+        BlogInfo blogInfo = blogInfoMapper.selectOne(new QueryWrapper<BlogInfo>().lambda()
+                .eq(BlogInfo::getId,blogId)
+                .eq(BlogInfo::getDeleteFlag, Constants.UN_DELETED));
+        log.info("blogInfo:{}",blogInfo);
+        if (blogInfo == null || blogInfo.getId() < 0)
+            throw new BlogException("博客不存在");
+        return blogInfo;
     }
 }
