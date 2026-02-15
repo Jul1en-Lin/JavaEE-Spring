@@ -18,8 +18,15 @@ public class LoginInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String token = request.getHeader("User-Token");
-        if (!StringUtils.hasLength(token)) return false;
+        if (!StringUtils.hasLength(token)) {
+            response.setStatus(401);
+            return false;
+        }
         Map<String, Object> map = JwtUtil.verifyAndGetUserId(token);
-        return !map.isEmpty();
+        if (map == null || map.isEmpty()) {
+            response.setStatus(401);
+            return false;
+        }
+        return true;
     }
 }

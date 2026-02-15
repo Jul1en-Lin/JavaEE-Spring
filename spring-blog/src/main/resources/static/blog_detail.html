@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章详情 — Spring Blog</title>
+    <meta name="description" content="Spring Blog 博客文章详情">
+    <link rel="stylesheet" href="/css/common.css">
+    <style>
+        /* ─── Blog Detail Page ─── */
+
+        .article-header {
+            text-align: center;
+            padding: var(--space-16) 0 var(--space-12);
+            max-width: 760px;
+            margin: 0 auto;
+            animation: slideUp 0.5s var(--ease-out);
+        }
+
+        .article-back {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--sage);
+            text-decoration: none;
+            margin-bottom: var(--space-8);
+            transition: all var(--duration-fast) var(--ease-out);
+        }
+
+        .article-back:hover {
+            color: var(--ink);
+            gap: var(--space-3);
+        }
+
+        .article-back-arrow {
+            transition: transform var(--duration-fast) var(--ease-out);
+        }
+
+        .article-back:hover .article-back-arrow {
+            transform: translateX(-3px);
+        }
+
+        .article-title {
+            font-size: var(--text-5xl);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: var(--space-8);
+            letter-spacing: -0.03em;
+        }
+
+        /* Article Meta */
+        .article-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-6);
+            flex-wrap: wrap;
+        }
+
+        .article-author {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .article-author:hover .author-name {
+            color: var(--accent);
+        }
+
+        .author-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--sage-light) 0%, var(--ink-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-lg);
+            font-weight: 700;
+            color: var(--white);
+            font-family: var(--font-display);
+        }
+
+        .author-info {
+            text-align: left;
+        }
+
+        .author-name {
+            font-weight: 600;
+            font-size: var(--text-base);
+            color: var(--ink);
+            transition: color var(--duration-fast) var(--ease-out);
+        }
+
+        .author-github {
+            font-size: var(--text-xs);
+            color: var(--sage);
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+
+        .meta-separator {
+            width: 1px;
+            height: 24px;
+            background: var(--cream-dark);
+        }
+
+        .article-date {
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            color: var(--sage);
+        }
+
+        /* ─── Article Body ─── */
+        .article-body {
+            max-width: 700px;
+            margin: 0 auto;
+            padding-bottom: var(--space-20);
+            animation: fadeIn 0.6s var(--ease-out) 0.2s both;
+        }
+
+        .article-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-3);
+            padding: var(--space-8) 0 var(--space-10);
+        }
+
+        .article-divider span {
+            display: block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--cream-dark);
+        }
+
+        .article-divider span:nth-child(2) {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+        }
+
+        .article-content {
+            font-size: var(--text-lg);
+            line-height: 2;
+            color: var(--ink);
+        }
+
+        .article-content p {
+            margin-bottom: var(--space-6);
+            text-indent: 2em;
+        }
+
+        .article-content h2 {
+            font-size: var(--text-2xl);
+            margin: var(--space-12) 0 var(--space-6);
+            padding-bottom: var(--space-3);
+            border-bottom: 2px solid var(--cream-dark);
+        }
+
+        .article-content h3 {
+            font-size: var(--text-xl);
+            margin: var(--space-8) 0 var(--space-4);
+        }
+
+        .article-content pre {
+            background: var(--ink);
+            color: var(--cream);
+            padding: var(--space-6);
+            border-radius: var(--radius-lg);
+            margin: var(--space-6) 0;
+            overflow-x: auto;
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            line-height: 1.6;
+        }
+
+        .article-content code {
+            font-family: var(--font-mono);
+            font-size: 0.9em;
+            background: var(--cream-warm);
+            padding: 0.15em 0.4em;
+            border-radius: var(--radius-sm);
+        }
+
+        .article-content pre code {
+            background: transparent;
+            padding: 0;
+        }
+
+        .article-content blockquote {
+            border-left: 3px solid var(--accent);
+            padding: var(--space-4) var(--space-6);
+            margin: var(--space-6) 0;
+            background: var(--cream);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .article-content img {
+            max-width: 100%;
+            border-radius: var(--radius-lg);
+            margin: var(--space-6) 0;
+        }
+
+        .article-content a {
+            color: var(--accent);
+            border-bottom: 1px solid var(--accent-glow);
+            transition: border-color var(--duration-fast) var(--ease-out);
+        }
+
+        .article-content a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        .article-content ul,
+        .article-content ol {
+            padding-left: var(--space-8);
+            margin-bottom: var(--space-6);
+        }
+
+        .article-content li {
+            margin-bottom: var(--space-2);
+        }
+
+        /* ─── Article Footer ─── */
+        .article-footer {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: var(--space-10) 0 var(--space-20);
+            border-top: 1px solid var(--cream-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: fadeIn 0.6s var(--ease-out) 0.4s both;
+        }
+
+        .article-footer-back {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .article-footer-id {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--cream-dark);
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 768px) {
+            .article-header {
+                padding: var(--space-10) 0 var(--space-8);
+            }
+
+            .article-title {
+                font-size: var(--text-3xl);
+            }
+
+            .article-content {
+                font-size: var(--text-base);
+            }
+
+            .article-meta {
+                flex-direction: column;
+                gap: var(--space-3);
+            }
+
+            .meta-separator {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="mainNav">
+        <div class="nav-inner">
+            <a href="/blog_list.html" class="nav-logo">Spring Blog</a>
+            <div class="nav-actions">
+                <div class="nav-user">
+                    <span class="nav-user-name">加载中…</span>
+                </div>
+                <button class="btn btn-ghost" id="logoutBtn">退出</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="page-body">
+        <div class="container">
+
+            <!-- Loading -->
+            <div class="page-loading" id="pageLoading">
+                <div class="spinner"></div>
+                <div class="page-loading-text">正在加载文章…</div>
+            </div>
+
+            <!-- Article (hidden until loaded) -->
+            <article id="articleContainer" style="display:none;">
+
+                <!-- Header -->
+                <header class="article-header">
+                    <a href="/blog_list.html" class="article-back">
+                        <span class="article-back-arrow">←</span>
+                        返回文章列表
+                    </a>
+                    <h1 class="article-title" id="articleTitle"></h1>
+                    <div class="article-meta">
+                        <a class="article-author" id="authorLink" href="#" target="_blank">
+                            <div class="author-avatar" id="authorAvatar"></div>
+                            <div class="author-info">
+                                <div class="author-name" id="authorName"></div>
+                                <div class="author-github" id="authorGithub" style="display:none;">
+                                    <span>GitHub</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="meta-separator"></div>
+                        <time class="article-date" id="articleDate"></time>
+                    </div>
+                </header>
+
+                <!-- Body -->
+                <div class="article-body">
+                    <div class="article-divider">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="article-content" id="articleContent"></div>
+                </div>
+
+                <!-- Footer -->
+                <div class="article-footer">
+                    <a href="/blog_list.html" class="btn btn-secondary article-footer-back">
+                        <span>←</span> 返回列表
+                    </a>
+                    <span class="article-footer-id" id="articleId"></span>
+                </div>
+            </article>
+
+            <!-- Error State -->
+            <div class="empty-state" id="errorState" style="display:none;">
+                <div class="empty-state-icon">😢</div>
+                <h2 class="empty-state-title">文章不存在</h2>
+                <p class="empty-state-desc">该文章可能已被删除或不存在</p>
+                <a href="/blog_list.html" class="btn btn-primary" style="margin-top:var(--space-6);">返回文章列表</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="/js/common.js"></script>
+    <script>
+        // 登录检查
+        if (!Auth.requireLogin()) {
+            // requireLogin 已跳转
+        }
+
+        // 获取 URL 参数
+        const blogId = getUrlParam('blogId');
+
+        if (!blogId) {
+            document.getElementById('pageLoading').style.display = 'none';
+            document.getElementById('errorState').style.display = '';
+        }
+
+        // ─── 加载文章 ──
+        async function loadArticle() {
+            const loading = document.getElementById('pageLoading');
+            const container = document.getElementById('articleContainer');
+            const errorState = document.getElementById('errorState');
+
+            if (!blogId) return;
+
+            try {
+                // 并行请求文章详情和作者信息
+                const [blog, author] = await Promise.all([
+                    BlogApi.getBlogDetail(blogId),
+                    UserApi.getAuthorInfo(blogId)
+                ]);
+
+                loading.style.display = 'none';
+
+                if (!blog) {
+                    errorState.style.display = '';
+                    return;
+                }
+
+                // 设置页面标题
+                document.title = `${blog.title} — Spring Blog`;
+
+                // 渲染文章标题
+                document.getElementById('articleTitle').textContent = blog.title;
+
+                // 渲染作者信息
+                const authorName = author?.userName || '未知作者';
+                const initial = authorName[0].toUpperCase();
+                document.getElementById('authorAvatar').textContent = initial;
+                document.getElementById('authorName').textContent = authorName;
+
+                if (author?.githubUrl) {
+                    const githubEl = document.getElementById('authorGithub');
+                    githubEl.style.display = '';
+                    githubEl.textContent = author.githubUrl;
+                    document.getElementById('authorLink').href = author.githubUrl;
+                } else {
+                    document.getElementById('authorLink').removeAttribute('href');
+                    document.getElementById('authorLink').style.cursor = 'default';
+                }
+
+                // 渲染日期
+                document.getElementById('articleDate').textContent = blog.updateTime || '';
+
+                // 渲染文章内容
+                // 将纯文本中的换行转为段落
+                const content = blog.content || '';
+                const contentHtml = formatContent(content);
+                document.getElementById('articleContent').innerHTML = contentHtml;
+
+                // 文章 ID
+                document.getElementById('articleId').textContent = `# ${blog.id}`;
+
+                container.style.display = '';
+            } catch (err) {
+                loading.style.display = 'none';
+                errorState.style.display = '';
+                UI.toast(err.message || '加载文章失败');
+            }
+        }
+
+        /**
+         * 简单的内容格式化：
+         * - 如果内容是 HTML，直接返回
+         * - 如果内容是纯文本，按换行分段
+         */
+        function formatContent(text) {
+            // 检测是否包含 HTML 标签
+            if (/<[a-z][\s\S]*>/i.test(text)) {
+                return text; // 已经是 HTML
+            }
+
+            // 纯文本：按换行分段
+            return text
+                .split(/\n\n+/)
+                .map(p => p.trim())
+                .filter(p => p.length > 0)
+                .map(p => `<p>${UI.escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
+                .join('');
+        }
+
+        // ─── 初始化 ──
+        document.addEventListener('DOMContentLoaded', () => {
+            UI.initPage();
+            loadArticle();
+        });
+    </script>
+</body>
+
+</html>
