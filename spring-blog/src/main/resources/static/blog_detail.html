@@ -359,6 +359,9 @@
     </main>
 
     <script src="/js/common.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script>
         // 登录检查
         if (!Auth.requireLogin()) {
@@ -421,13 +424,25 @@
                 document.getElementById('articleDate').textContent = blog.updateTime || '';
 
                 // 渲染文章内容
-                // 将纯文本中的换行转为段落
                 const content = blog.content || '';
-                const contentHtml = formatContent(content);
-                document.getElementById('articleContent').innerHTML = contentHtml;
+                // 使用 marked 解析 Markdown
+                document.getElementById('articleContent').innerHTML = marked.parse(content);
+                // 代码高亮
+                hljs.highlightAll();
 
                 // 文章 ID
                 document.getElementById('articleId').textContent = `# ${blog.id}`;
+
+                // Check ownership to show Edit button
+                const currentUser = Auth.getUserId();
+                if (currentUser && blog.userId && String(currentUser) === String(blog.userId)) {
+                    const editBtn = document.createElement('a');
+                    editBtn.href = `/blog_edit.html?blogId=${blog.id}`;
+                    editBtn.className = 'btn btn-secondary btn-sm';
+                    editBtn.style.marginLeft = 'var(--space-4)';
+                    editBtn.textContent = '编辑文章';
+                    document.querySelector('.article-footer').appendChild(editBtn);
+                }
 
                 container.style.display = '';
             } catch (err) {
@@ -435,26 +450,6 @@
                 errorState.style.display = '';
                 UI.toast(err.message || '加载文章失败');
             }
-        }
-
-        /**
-         * 简单的内容格式化：
-         * - 如果内容是 HTML，直接返回
-         * - 如果内容是纯文本，按换行分段
-         */
-        function formatContent(text) {
-            // 检测是否包含 HTML 标签
-            if (/<[a-z][\s\S]*>/i.test(text)) {
-                return text; // 已经是 HTML
-            }
-
-            // 纯文本：按换行分段
-            return text
-                .split(/\n\n+/)
-                .map(p => p.trim())
-                .filter(p => p.length > 0)
-                .map(p => `<p>${UI.escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
-                .join('');
         }
 
         // ─── 初始化 ──

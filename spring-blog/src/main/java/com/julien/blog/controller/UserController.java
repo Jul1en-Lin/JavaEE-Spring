@@ -1,6 +1,6 @@
 package com.julien.blog.controller;
 
-import com.julien.blog.entity.Request.UserLoginRequest;
+import com.julien.blog.entity.request.UserLoginRequest;
 import com.julien.blog.entity.response.UserInfoResponse;
 import com.julien.blog.entity.response.UserLoginResponse;
 import com.julien.blog.service.UserService;
@@ -36,4 +36,6 @@ public class UserController {
         log.info("根据博客id获取作者id，blogId：{}",blogId);
         return userService.getAuthorInfo(blogId);
     }
+
+
 }

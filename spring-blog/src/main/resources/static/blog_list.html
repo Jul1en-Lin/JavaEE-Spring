@@ -262,6 +262,8 @@
                 <div class="nav-user">
                     <span class="nav-user-name">加载中…</span>
                 </div>
+                <!-- WRITE BLOG BUTTON -->
+                <a href="/blog_edit.html" class="btn btn-primary btn-sm">写博客</a>
                 <button class="btn btn-ghost" id="logoutBtn">退出</button>
             </div>
         </div>
@@ -301,6 +303,7 @@
     </main>
 
     <script src="/js/common.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script>
         // 登录检查
         if (!Auth.requireLogin()) {
@@ -347,7 +350,12 @@
                     const author = authorCache[blog.id] || { userName: '未知作者' };
                     const isFeatured = index === 0;
                     const initial = (author.userName || '?')[0].toUpperCase();
-                    const excerpt = UI.truncate(blog.content, isFeatured ? 200 : 120);
+
+                    // Parse Markdown -> HTML -> Plain Text
+                    const htmlContent = marked.parse(blog.content || '');
+                    const plainText = stripHtml(htmlContent);
+                    const excerpt = UI.truncate(plainText, isFeatured ? 200 : 120);
+
                     const date = UI.formatDate(blog.updateTime);
 
                     return `
@@ -383,6 +391,12 @@
                 UI.toast(err.message || '加载博客列表失败');
                 empty.style.display = '';
             }
+        }
+
+        function stripHtml(html) {
+            const tmp = document.createElement("DIV");
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || "";
         }
 
         // ─── 初始化 ──

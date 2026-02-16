@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-scheme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo · Claude Blog Style 博客详情页</title>
+    <!-- 复用博客的 Inter 字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- ============================================
+       主题切换按钮（浮动在右上角）
+       ============================================ -->
+    <button class="theme-toggle" id="themeToggle" aria-label="切换深色/浅色模式">
+        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+        </svg>
+        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+    </button>
+
+    <!-- ============================================
+       HERO 介绍区
+       ============================================ -->
+    <section class="article-hero">
+        <!-- 面包屑导航 -->
+        <nav class="hero-breadcrumb">
+            <a href="#">Blog</a>
+            <span class="sep">/</span>
+            <span class="current">How enterprises are building AI agents in 2026</span>
+        </nav>
+
+        <!-- 分类特色图标 -->
+        <div class="hero-icon">
+            <div class="hero-icon__inner">
+                <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    <!-- 装饰节点 -->
+                    <circle cx="6" cy="6" r="1.2" fill="currentColor" opacity="0.6" />
+                    <circle cx="18" cy="8" r="1" fill="currentColor" opacity="0.5" />
+                    <circle cx="8" cy="17" r="0.8" fill="currentColor" opacity="0.4" />
+                    <circle cx="16" cy="16" r="1.1" fill="currentColor" opacity="0.6" />
+                    <circle cx="12" cy="5" r="0.9" fill="currentColor" opacity="0.5" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- 主体两栏 -->
+        <div class="hero-body">
+            <!-- 左栏：标题 + 描述 -->
+            <div class="hero-main">
+                <h1 class="hero-title">How enterprises are building AI agents in 2026</h1>
+                <p class="hero-desc">
+                    How are organizations deploying AI agents today—and what's in store for tomorrow?
+                    We surveyed over 500 technical leaders across industries to find out.
+                </p>
+            </div>
+
+            <!-- 右栏：元信息面板 -->
+            <aside class="hero-sidebar">
+                <div class="meta-block">
+                    <span class="meta-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                            <line x1="7" y1="7" x2="7.01" y2="7" />
+                        </svg>
+                        Category
+                    </span>
+                    <span class="meta-value"><a href="#">Enterprise AI</a></span>
+                </div>
+                <div class="meta-block">
+                    <span class="meta-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        Date
+                    </span>
+                    <span class="meta-value">December 9, 2025</span>
+                </div>
+                <div class="meta-block">
+                    <span class="meta-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                        Reading time
+                    </span>
+                    <span class="meta-value">5 min</span>
+                </div>
+                <div class="meta-block">
+                    <span class="meta-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                        </svg>
+                        Share
+                    </span>
+                    <span class="meta-value">
+                        <button class="share-btn" id="shareBtn">Copy link</button>
+                    </span>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ============================================
+       正文内容区
+       ============================================ -->
+    <main class="article-content-wrap">
+        <article class="article-content">
+            <p>
+                AI agents have moved from experimental to an essential part of an organization's tech stack.
+                But how are enterprises actually using them?
+            </p>
+            <p>
+                In partnership with research firm Material, we surveyed over 500 technical leaders across
+                industries and company sizes to understand how organizations are deploying agents today
+                and where they see opportunity ahead.
+            </p>
+            <p>
+                The findings show a clear pattern: organizations are shifting from simple task automation
+                to complex, multi-step workflows that span teams and business functions.
+            </p>
+
+            <h2>What the data shows</h2>
+            <p>
+                More than half of organizations (57%) now deploy agents for multi-stage workflows,
+                with 16% running cross-functional processes across multiple teams. In 2026, 81% plan
+                to tackle more complex use cases, including 39% developing agents for multi-step
+                processes and 29% deploying them for cross-functional projects.
+            </p>
+            <p>
+                Coding leads adoption. Nearly 90% of organizations use AI to assist with development,
+                and 86% deploy agents for production code. Organizations report time savings across
+                the entire development lifecycle: planning and ideation (58%), code generation (59%),
+                documentation (59%), and code review and testing (59%).
+            </p>
+            <p>
+                But the impact extends beyond engineering. Data analysis and report generation (60%)
+                and internal process automation (48%) rank among the highest-impact use cases. Looking
+                ahead, 56% plan to implement agents for research and reporting over the next year.
+            </p>
+            <p>
+                Perhaps most notably, <strong>80% of organizations report their AI agent investments are
+                    already delivering measurable economic returns</strong>.
+            </p>
+
+            <h2>What this looks like in practice</h2>
+            <p>
+                The organizations seeing results are treating agents as a core part of their infrastructure,
+                not experiments.
+            </p>
+            <p>
+                <a href="#">Thomson Reuters</a> uses Claude to power CoCounsel, their AI legal platform.
+                Lawyers who once spent hours manually searching through documents can now access 150 years
+                of case law and 3,000 domain experts in minutes.
+            </p>
+            <p>
+                Cybersecurity company <a href="#">eSentire</a> compressed expert threat analysis from
+                5 hours to 7 minutes, with AI-driven analysis aligning with their senior security experts
+                95% of the time.
+            </p>
+            <p>
+                In healthcare, <a href="#">Doctolib</a> rolled out Claude Code across their entire engineering
+                team, replacing legacy testing infrastructure in hours instead of weeks and shipping
+                features 40% faster.
+            </p>
+
+            <h2>The path forward</h2>
+            <p>
+                The question for leaders in 2026 isn't whether to adopt AI agents but how to scale them
+                strategically. The data points to three primary challenges: integration with existing
+                systems (46%), data access and quality (42%), and change management needs (39%).
+            </p>
+            <p>
+                Nine in 10 leaders report that agents are shifting how their teams work, with employees
+                spending more time on strategic activities, relationship building, and skill development
+                rather than routine execution.
+            </p>
+            <p>
+                This transition requires purpose-built infrastructure: models optimized for coding and
+                enterprise workflows, frameworks like the Agent SDK, and tools like Claude Code that
+                help teams move from prototype to production faster.
+            </p>
+        </article>
+
+        <!-- 文章底部导航 -->
+        <nav class="article-nav">
+            <a href="#" class="nav-prev">
+                <span class="nav-label">← Previous</span>
+                <span class="nav-title">Building agents with Skills</span>
+            </a>
+            <a href="#" class="nav-next">
+                <span class="nav-label">Next →</span>
+                <span class="nav-title">Claude Enterprise, now available</span>
+            </a>
+        </nav>
+
+        <!-- 相关文章 -->
+        <section class="related-posts">
+            <h3 class="related-title">Related posts</h3>
+            <div class="related-grid">
+                <a href="#" class="related-card">
+                    <div class="related-card__icon" style="background: rgba(168,130,200,0.2);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="14" rx="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
+                    </div>
+                    <span class="related-card__title">Claude Enterprise, now available self-serve</span>
+                </a>
+                <a href="#" class="related-card">
+                    <div class="related-card__icon" style="background: rgba(100,180,130,0.2);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5">
+                            <polyline points="16 18 22 12 16 6" />
+                            <polyline points="8 6 2 12 8 18" />
+                        </svg>
+                    </div>
+                    <span class="related-card__title">How three YC startups built their companies with Claude
+                        Code</span>
+                </a>
+                <a href="#" class="related-card">
+                    <div class="related-card__icon" style="background: rgba(220,160,100,0.2);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <span class="related-card__title">How Anthropic teams use Claude Code</span>
+                </a>
+                <a href="#" class="related-card">
+                    <div class="related-card__icon" style="background: rgba(100,150,220,0.2);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                        </svg>
+                    </div>
+                    <span class="related-card__title">Behind the model launch: What customers discovered testing Claude
+                        Opus 4.6</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+       Footer
+       ============================================ -->
+    <footer class="site-footer">
+        <p>Demo Blog Detail Page · Claude Blog Style · 基于现有博客设计系统</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

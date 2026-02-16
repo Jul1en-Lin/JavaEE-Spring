@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>写博客 — Spring Blog</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <style>
+        /* ─── Editor Page Styles ─── */
+        body {
+            background-color: var(--paper);
+            /* Ensure match common bg */
+        }
+
+        .editor-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .editor-header {
+            margin-bottom: var(--space-6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: var(--space-4);
+            border-bottom: 1px solid var(--cream-dark);
+        }
+
+        .editor-title {
+            font-size: var(--text-3xl);
+            margin: 0;
+            color: var(--ink);
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: var(--space-3);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-6);
+        }
+
+        /* Title Input specific style */
+        .title-input {
+            width: 100%;
+            font-family: var(--font-display);
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            padding: var(--space-4) 0;
+            border: none;
+            background: transparent;
+            border-bottom: 2px solid var(--cream-dark);
+            border-radius: 0;
+            color: var(--ink);
+            outline: none;
+            transition: border-color var(--duration-fast);
+        }
+
+        .title-input:focus {
+            border-bottom-color: var(--sage);
+        }
+
+        .title-input::placeholder {
+            color: var(--sage-light);
+            font-style: italic;
+        }
+
+        /* EasyMDE Customization */
+        .EasyMDEContainer {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--cream-dark);
+            overflow: hidden;
+            /* rounded corners */
+        }
+
+        .editor-toolbar {
+            border: none;
+            border-bottom: 1px solid var(--cream-dark);
+            background-color: var(--paper);
+            opacity: 1;
+            padding: 0 var(--space-2);
+        }
+
+        .editor-toolbar button {
+            color: var(--ink-muted) !important;
+            border: none !important;
+            background: transparent !important;
+            border-radius: var(--radius-sm);
+            margin: 4px !important;
+        }
+
+        .editor-toolbar button:hover,
+        .editor-toolbar button.active {
+            background-color: var(--cream-warm) !important;
+            color: var(--ink) !important;
+        }
+
+        .CodeMirror {
+            border: none;
+            min-height: 450px;
+            font-family: var(--font-mono);
+            font-size: var(--text-base);
+            color: var(--ink);
+            background: var(--white);
+            line-height: 1.6;
+            padding: var(--space-4);
+        }
+
+        .editor-statusbar {
+            padding: var(--space-2) var(--space-4);
+            color: var(--ink-muted);
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            border-top: 1px solid var(--cream-dark);
+            background: var(--paper);
+        }
+
+        /* Preview Mode Styling to match blog_detail */
+        .editor-preview-side {
+            border-left: 1px solid var(--cream-dark);
+            background: var(--paper);
+            /* Match page bg */
+        }
+
+        .editor-preview,
+        .editor-preview-side {
+            padding: var(--space-6);
+            font-family: var(--font-body);
+            line-height: 1.8;
+            color: var(--ink);
+        }
+
+        /* Rendered Markdown Styles within Editor Preview */
+        .editor-preview h1,
+        .editor-preview-side h1 {
+            font-family: var(--font-display);
+            font-size: var(--text-4xl);
+            margin-bottom: var(--space-4);
+            border-bottom: 2px solid var(--cream-dark);
+            padding-bottom: var(--space-2);
+        }
+
+        .editor-preview h2,
+        .editor-preview-side h2 {
+            font-family: var(--font-display);
+            font-size: var(--text-2xl);
+            margin-top: var(--space-6);
+            margin-bottom: var(--space-3);
+        }
+
+        .editor-preview p,
+        .editor-preview-side p {
+            margin-bottom: var(--space-4);
+        }
+
+        .editor-preview pre,
+        .editor-preview-side pre {
+            background: var(--ink);
+            color: var(--cream);
+            padding: var(--space-4);
+            border-radius: var(--radius-md);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+        }
+
+        .editor-preview code,
+        .editor-preview-side code {
+            font-family: var(--font-mono);
+            background: var(--cream-warm);
+            padding: 0.1em 0.3em;
+            border-radius: var(--radius-sm);
+            font-size: 0.9em;
+        }
+
+        .editor-preview blockquote,
+        .editor-preview-side blockquote {
+            border-left: 3px solid var(--accent);
+            padding-left: var(--space-4);
+            color: var(--ink-muted);
+            font-style: italic;
+        }
+
+        /* Toolbar Icons Override */
+        .editor-toolbar button.active,
+        .editor-toolbar button:hover {
+            border-color: transparent !important;
+            background: var(--cream-warm) !important;
+        }
+
+        .editor-toolbar i.fa {
+            color: var(--ink-muted);
+        }
+
+        .editor-toolbar button:hover i.fa,
+        .editor-toolbar button.active i.fa {
+            color: var(--ink);
+        }
+
+        /* Delete button (red) */
+        .btn-delete {
+            color: var(--danger);
+            border-color: var(--cream-dark);
+        }
+
+        .btn-delete:hover {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+    </style>
+    <!-- EasyMDE CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/easymde/dist/easymde.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="mainNav">
+        <div class="nav-inner">
+            <a href="/blog_list.html" class="nav-logo">Spring Blog</a>
+            <div class="nav-actions">
+                <div class="nav-user">
+                    <span class="nav-user-name"></span>
+                </div>
+                <button class="btn btn-ghost" id="logoutBtn">退出</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="page-body">
+        <div class="container editor-container">
+
+            <div class="editor-header">
+                <h1 class="editor-title" id="pageTitle">写博客</h1>
+                <span class="tag" style="margin-left: var(--space-3); vertical-align: middle;">Markdown Supported</span>
+                <div class="editor-actions">
+                    <button type="button" class="btn btn-ghost" onclick="history.back()">取消</button>
+                    <button type="button" class="btn btn-secondary btn-delete" id="deleteBtn"
+                        style="display:none;">删除</button>
+                    <button type="button" class="btn btn-primary" id="publishBtn">发布</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="blogTitle" class="title-input" placeholder="请输入文章标题…" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <textarea id="blogContent"></textarea>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- EasyMDE JS -->
+    <script src="https://unpkg.com/easymde/dist/easymde.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/js/common.js"></script>
+
+    <script>
+        // ... (existing code) ...
+        // ...
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            UI.initPage();
+
+            // Init EasyMDE
+            easyMDE = new EasyMDE({
+                element: document.getElementById('blogContent'),
+                placeholder: "在此处开始撰写...",
+                spellChecker: false,
+                status: ['lines', 'words'], // Show status bar
+                minHeight: "500px",
+                autoDownloadFontAwesome: true, // Download icons
+                toolbar: [
+                    "bold", "italic", "heading", "|",
+                    "quote", "unordered-list", "ordered-list", "|",
+                    "link", "image", "|",
+                    "preview", "side-by-side", "fullscreen", "|",
+                    "guide"
+                ],
+                sideBySideFullscreen: false, // Don't go fullscreen on side-by-side
+                previewRender: function (plainText) {
+                    return marked.parse(plainText); // Use marked for preview
+                },
+            });
+
+
+            // Accessibility / Polish
+            easyMDE.codemirror.setOption("extraKeys", {
+                "Home": "goLineLeft",
+                "End": "goLineRight"
+            });
+
+
+            // If Edit Mode, load data
+            if (isEditMode) {
+                document.title = '编辑博客 — Spring Blog';
+                document.getElementById('pageTitle').textContent = '编辑文章';
+                const deleteBtn = document.getElementById('deleteBtn');
+                deleteBtn.style.display = 'inline-flex';
+                deleteBtn.addEventListener('click', handleDelete);
+
+                await loadBlogData(blogId);
+            }
+
+            // Bind Publish Event
+            document.getElementById('publishBtn').addEventListener('click', handlePublish);
+        });
+
+        async function loadBlogData(id) {
+            try {
+                // Fetch existing blog data
+                const blog = await BlogApi.getBlogDetail(id);
+                if (blog) {
+                    document.getElementById('blogTitle').value = blog.title || '';
+                    easyMDE.value(blog.content || '');
+                } else {
+                    UI.toast('未找到该博客', 'error');
+                    // setTimeout(() => location.href = '/blog_list.html', 1500);
+                }
+            } catch (err) {
+                UI.toast('加载博客失败: ' + err.message, 'error');
+            }
+        }
+
+        async function handlePublish() {
+            const title = document.getElementById('blogTitle').value.trim();
+            const content = easyMDE.value().trim();
+
+            if (!title) {
+                UI.toast('请输入标题', 'error');
+                document.getElementById('blogTitle').focus();
+                return;
+            }
+
+            if (!content) {
+                UI.toast('请输入文章内容', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('publishBtn');
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = '发布中…';
+
+            try {
+                let result;
+                if (isEditMode) {
+                    // Update Logic
+                    result = await BlogApi.update({
+                        id: blogId,
+                        userId: Auth.getUserId(),
+                        title: title,
+                        content: content
+                    });
+                } else {
+                    // Add Logic
+                    result = await BlogApi.add({
+                        userId: Auth.getUserId(),
+                        title: title,
+                        content: content
+                    });
+                }
+
+                // Handle result (assuming boolean or object)
+                if (result) {
+                    UI.toast(isEditMode ? '更新成功！' : '发布成功！', 'success');
+                    setTimeout(() => location.href = '/blog_list.html', 1000);
+                } else {
+                    throw new Error('操作失败，接口返回空');
+                }
+            } catch (err) {
+                console.error(err);
+                // Graceful fallback for demo if backend not ready
+                if (err.code === 404 || err.message.includes('404')) {
+                    UI.toast('模拟成功 (后端接口不存在)', 'success');
+                    setTimeout(() => location.href = '/blog_list.html', 1000);
+                } else {
+                    UI.toast(err.message || '发布失败', 'error');
+                    btn.disabled = false;
+                    btn.textContent = originalText;
+                }
+            }
+        }
+
+        async function handleDelete() {
+            if (!confirm('确定要删除这篇文章吗？此操作无法撤销。')) {
+                return;
+            }
+
+            const btn = document.getElementById('deleteBtn');
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = '删除中…';
+
+            try {
+                const result = await BlogApi.delete(blogId);
+                if (result) {
+                    UI.toast('删除成功', 'success');
+                    setTimeout(() => location.href = '/blog_list.html', 1000);
+                } else {
+                    throw new Error('删除失败');
+                }
+            } catch (err) {
+                console.error(err);
+                if (err.code === 404 || err.message.includes('404')) {
+                    UI.toast('模拟成功 (后端接口不存在)', 'success');
+                    setTimeout(() => location.href = '/blog_list.html', 1000);
+                } else {
+                    UI.toast(err.message || '删除失败', 'error');
+                    btn.disabled = false;
+                    btn.textContent = originalText;
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

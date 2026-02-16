@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.julien.blog.common.constants.Constants;
 import com.julien.blog.common.exception.BlogException;
 import com.julien.blog.entity.dataobject.BlogInfo;
+import com.julien.blog.entity.request.BlogInfoRequest;
 import com.julien.blog.entity.response.BlogInfoResponse;
 import com.julien.blog.mapper.BlogInfoMapper;
 import com.julien.blog.service.BlogService;
@@ -40,8 +41,22 @@ public class BlogServiceImpl implements BlogService {
         return BeanTransfer.transfer(blogInfo);
     }
 
+    @Override
+    public Boolean addBlog(BlogInfoRequest blogInfoRequest) {
+        if (blogInfoRequest == null) return false;
+        // 将 blogInfoRequest 转为 BlogInfo,插入数据库
+        BlogInfo blogInfo = BeanTransfer.transfer(blogInfoRequest);
+        try {
+            int result = blogInfoMapper.insert(blogInfo);
+            if (result == 1) return true;
+        } catch (Exception e) {
+            throw new BlogException("添加博客失败");
+        }
+        return false;
+    }
 
-    // 提取公共功能
+
+    // 公共功能部分
     public BlogInfo getBlogInfo(Integer blogId) {
         BlogInfo blogInfo = blogInfoMapper.selectOne(new QueryWrapper<BlogInfo>().lambda()
                 .eq(BlogInfo::getId,blogId)

@@ -143,6 +143,24 @@ const BlogApi = {
   async getBlogDetail(blogId) {
     const result = await Api.get(`/blog/getBlogDetail?blogId=${blogId}`);
     return result?.data || null;
+  },
+
+  /** 添加博客 */
+  async add(blog) {
+    const result = await Api.post('/blog/addBlog', blog);
+    return result?.data || null;
+  },
+
+  /** 更新博客 (暂无后端) */
+  async update(blog) {
+    const result = await Api.post('/blog/updateBlog', blog);
+    return result?.data || null;
+  },
+
+  /** 删除博客 (暂无后端) */
+  async delete(blogId) {
+    const result = await Api.post(`/blog/deleteBlog?blogId=${blogId}`);
+    return result?.data || null;
   }
 };
 

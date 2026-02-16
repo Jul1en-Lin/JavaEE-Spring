@@ -1,6 +1,5 @@
-package com.julien.blog.entity.Request;
+package com.julien.blog.entity.request;
 
-import jakarta.annotation.Nonnull;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
