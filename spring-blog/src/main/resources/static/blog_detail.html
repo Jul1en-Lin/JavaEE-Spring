@@ -433,15 +433,45 @@
                 // 文章 ID
                 document.getElementById('articleId').textContent = `# ${blog.id}`;
 
-                // Check ownership to show Edit button
+                // Check ownership to show Edit/Delete buttons
                 const currentUser = Auth.getUserId();
                 if (currentUser && blog.userId && String(currentUser) === String(blog.userId)) {
+                    const footer = document.querySelector('.article-footer');
+
+                    // Container for action buttons
+                    const actionDiv = document.createElement('div');
+                    actionDiv.className = 'article-actions';
+                    actionDiv.style.display = 'flex';
+                    actionDiv.style.gap = 'var(--space-3)';
+
+                    // Edit Button
                     const editBtn = document.createElement('a');
                     editBtn.href = `/blog_edit.html?blogId=${blog.id}`;
                     editBtn.className = 'btn btn-secondary btn-sm';
-                    editBtn.style.marginLeft = 'var(--space-4)';
-                    editBtn.textContent = '编辑文章';
-                    document.querySelector('.article-footer').appendChild(editBtn);
+                    editBtn.textContent = '编辑';
+
+                    // Delete Button
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.className = 'btn btn-secondary btn-sm';
+                    // Custom red style for delete
+                    deleteBtn.style.color = '#ef4444';
+                    deleteBtn.style.borderColor = '#fee2e2';
+                    deleteBtn.style.backgroundColor = '#fef2f2';
+                    deleteBtn.textContent = '删除';
+                    deleteBtn.onmouseover = () => {
+                        deleteBtn.style.backgroundColor = '#fee2e2';
+                        deleteBtn.style.borderColor = '#ef4444';
+                    };
+                    deleteBtn.onmouseout = () => {
+                        deleteBtn.style.backgroundColor = '#fef2f2';
+                        deleteBtn.style.borderColor = '#fee2e2';
+                    };
+                    deleteBtn.onclick = () => handleDelete(blog.id);
+
+                    actionDiv.appendChild(editBtn);
+                    actionDiv.appendChild(deleteBtn);
+
+                    footer.appendChild(actionDiv);
                 }
 
                 container.style.display = '';
@@ -449,6 +479,27 @@
                 loading.style.display = 'none';
                 errorState.style.display = '';
                 UI.toast(err.message || '加载文章失败');
+            }
+        }
+
+        async function handleDelete(id) {
+            if (!confirm('确定要删除这篇文章吗？此操作无法撤销。')) {
+                return;
+            }
+            try {
+                const result = await BlogApi.delete(id);
+                if (result) {
+                    UI.toast('删除成功', 'success');
+                    setTimeout(() => location.href = '/blog_list.html', 1000);
+                } else {
+                    UI.toast('删除失败', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                // Fallback if backend returns void/null but succeeds
+                // or check if error message is about JSON parsing (void return)
+                // Assuming Boolean return true means success.
+                UI.toast('删除失败: ' + (err.message || '未知错误'), 'error');
             }
         }
 

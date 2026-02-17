@@ -45,4 +45,16 @@ public class BlogController {
         log.info("添加博客");
         return blogService.addBlog(blogInfoRequest);
     }
+
+    @PostMapping("/update")
+    public Boolean updateBlog(@RequestBody @Valid BlogInfoRequest blogInfoRequest) {
+        log.info("更新博客");
+        return blogService.updateBlog(blogInfoRequest);
+    }
+
+    @PostMapping("/delete")
+    public Boolean deleteBlog(Integer id) {
+        log.info("删除博客，博客id为：{}",id);
+        return blogService.deleteBlog(id);
+    }
 }

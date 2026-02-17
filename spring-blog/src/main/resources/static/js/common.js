@@ -136,30 +136,39 @@ const BlogApi = {
   /** 获取博客列表 */
   async getList() {
     const result = await Api.get('/blog/getList');
-    return result?.data || [];
+    // Compatible with wrapped (result.data) and unwrapped (result array)
+    if (result && result.data !== undefined) return result.data;
+    return result || [];
   },
 
   /** 获取博客详情 */
   async getBlogDetail(blogId) {
     const result = await Api.get(`/blog/getBlogDetail?blogId=${blogId}`);
-    return result?.data || null;
+    // Compatible with wrapped (result.data) and unwrapped (result object)
+    if (result && result.data !== undefined) return result.data;
+    return result || null;
   },
 
   /** 添加博客 */
   async add(blog) {
     const result = await Api.post('/blog/addBlog', blog);
+    if (typeof result === 'boolean') return result;
     return result?.data || null;
   },
 
-  /** 更新博客 (暂无后端) */
+  /** 更新博客 */
   async update(blog) {
-    const result = await Api.post('/blog/updateBlog', blog);
+    const result = await Api.post('/blog/update', blog);
+    if (typeof result === 'boolean') return result;
     return result?.data || null;
   },
 
-  /** 删除博客 (暂无后端) */
+  /** 删除博客 */
   async delete(blogId) {
-    const result = await Api.post(`/blog/deleteBlog?blogId=${blogId}`);
+    // Controller takes 'Integer id', so we pass it as query param or form data
+    // common.js Api.post sends JSON body by default, but Spring MVC can bind query params too.
+    const result = await Api.post(`/blog/delete?id=${blogId}`);
+    if (typeof result === 'boolean') return result;
     return result?.data || null;
   }
 };

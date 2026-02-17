@@ -1,6 +1,7 @@
 package com.julien.blog.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.julien.blog.common.constants.Constants;
 import com.julien.blog.common.exception.BlogException;
 import com.julien.blog.entity.dataobject.BlogInfo;
@@ -51,6 +52,34 @@ public class BlogServiceImpl implements BlogService {
             if (result == 1) return true;
         } catch (Exception e) {
             throw new BlogException("添加博客失败");
+        }
+        return false;
+    }
+
+    @Override
+    public Boolean updateBlog(BlogInfoRequest blogInfoRequest) {
+        if (blogInfoRequest == null || blogInfoRequest.getUserId() < 0) return false;
+        BlogInfo blogInfo = BeanTransfer.transfer(blogInfoRequest);
+        try {
+            int result = blogInfoMapper.updateById(blogInfo);
+            if (result == 1) return true;
+        }catch (Exception e) {
+            throw new BlogException("博客更新失败");
+        }
+        return false;
+    }
+
+    @Override
+    public Boolean deleteBlog(Integer id) {
+        BlogInfo blogInfo = new BlogInfo();
+        blogInfo.setId(id);
+        try {
+            int result = blogInfoMapper.update(new LambdaUpdateWrapper<BlogInfo>()
+                    .set(BlogInfo::getDeleteFlag, Constants.DELETED)
+                    .eq(BlogInfo::getId, blogInfo.getId()));
+            if (result == 1) return true;
+        }catch (Exception e) {
+            throw new BlogException("博客删除失败");
         }
         return false;
     }

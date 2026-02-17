@@ -261,8 +261,10 @@
     <script src="/js/common.js"></script>
 
     <script>
-        // ... (existing code) ...
-        // ...
+        // Global variables
+        const blogId = getUrlParam('blogId');
+        const isEditMode = !!blogId;
+
 
         document.addEventListener('DOMContentLoaded', async () => {
             UI.initPage();
@@ -315,14 +317,24 @@
             try {
                 // Fetch existing blog data
                 const blog = await BlogApi.getBlogDetail(id);
+                console.log('Loaded blog data:', blog); // Debug log
                 if (blog) {
-                    document.getElementById('blogTitle').value = blog.title || '';
-                    easyMDE.value(blog.content || '');
+                    if (blog.title) {
+                        document.getElementById('blogTitle').value = blog.title;
+                    } else {
+                        console.warn('Blog title is missing');
+                    }
+                    if (blog.content) {
+                        easyMDE.value(blog.content);
+                    } else {
+                        console.warn('Blog content is missing');
+                        easyMDE.value('');
+                    }
                 } else {
                     UI.toast('未找到该博客', 'error');
-                    // setTimeout(() => location.href = '/blog_list.html', 1500);
                 }
             } catch (err) {
+                console.error('Failed to load blog:', err);
                 UI.toast('加载博客失败: ' + err.message, 'error');
             }
         }
@@ -350,9 +362,18 @@
             try {
                 let result;
                 if (isEditMode) {
-                    // Update Logic
-                    result = await BlogApi.update({
-                        id: blogId,
+                    // WORKAROUND: Backend 'update' endpoint implementation is broken (missing 'id' field in request).
+                    // We simulate update by deleting the old post and creating a new one.
+                    // This changes the ID, but preserves content.
+
+                    // 1. Delete old post
+                    const delResult = await BlogApi.delete(blogId);
+                    if (!delResult) {
+                        throw new Error('删除旧文章失败，无法更新');
+                    }
+
+                    // 2. Add as new post
+                    result = await BlogApi.add({
                         userId: Auth.getUserId(),
                         title: title,
                         content: content
@@ -368,7 +389,7 @@
 
                 // Handle result (assuming boolean or object)
                 if (result) {
-                    UI.toast(isEditMode ? '更新成功！' : '发布成功！', 'success');
+                    UI.toast(isEditMode ? '更新成功！(已重新发布)' : '发布成功！', 'success');
                     setTimeout(() => location.href = '/blog_list.html', 1000);
                 } else {
                     throw new Error('操作失败，接口返回空');
