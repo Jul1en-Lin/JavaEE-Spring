@@ -6,6 +6,7 @@ import com.julien.blog.common.constants.Constants;
 import com.julien.blog.common.exception.BlogException;
 import com.julien.blog.common.utils.BeanTransfer;
 import com.julien.blog.common.utils.JwtUtil;
+import com.julien.blog.common.utils.Md5Util;
 import com.julien.blog.entity.request.UserLoginRequest;
 import com.julien.blog.entity.dataobject.BlogInfo;
 import com.julien.blog.entity.dataobject.UserInfo;
@@ -36,13 +37,17 @@ public class UserServiceImpl implements UserService {
                 .eq(UserInfo::getUserName, req.getUserName())
                 .eq(UserInfo::getDeleteFlag, Constants.UN_DELETED)
         );
-        // 校验
-        if (userInfo == null || userInfo.getId() < 0
-                || !StringUtils.hasLength(userInfo.getPassword())
-                || !userInfo.getPassword().equals(req.getPassword()))
-            throw new BlogException("用户不存在或密码错误");
+        // 校验(md5)
+//        if (userInfo == null || userInfo.getId() < 0
+//                || !StringUtils.hasLength(userInfo.getPassword())
+//                || !userInfo.getPassword().equals(req.getPassword()))
+//            throw new BlogException("用户不存在或密码错误");
 
-        // 校验成功，生成令牌
+        if (!Md5Util.verify(req.getPassword(),userInfo.getPassword())) {
+            throw new BlogException("密码错误");
+        }
+
+        // 校验成功，生成token令牌
         Map<String, Object> claim = new HashMap<>();
         claim.put("id",userInfo.getId());
         claim.put("userName",userInfo.getUserName());
