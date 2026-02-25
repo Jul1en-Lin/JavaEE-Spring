@@ -36,6 +36,4 @@ public class UserController {
         log.info("根据博客id获取作者id，blogId：{}",blogId);
         return userService.getAuthorInfo(blogId);
     }
-
-
 }
