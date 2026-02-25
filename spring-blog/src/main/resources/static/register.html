@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 — Spring Blog</title>
+    <meta name="description" content="Spring Blog 博客系统注册">
+    <link rel="stylesheet" href="/css/common.css">
+    <style>
+        /* ─── Login Page Specific ─── */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--cream);
+        }
+
+        /* Decorative background */
+        .login-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .login-bg::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(107, 143, 107, 0.08) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .login-bg::after {
+            content: '';
+            position: absolute;
+            bottom: -15%;
+            left: -8%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(184, 134, 11, 0.06) 0%, transparent 70%);
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -20px) scale(1.05);
+            }
+
+            66% {
+                transform: translate(-20px, 15px) scale(0.95);
+            }
+        }
+
+        /* Decorative grid lines */
+        .login-grid {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(26, 46, 26, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26, 46, 26, 0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* Card */
+        .login-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+            margin: var(--space-8);
+            animation: slideUp 0.6s var(--ease-out);
+        }
+
+        .login-card-inner {
+            background: var(--white);
+            border: 1px solid var(--cream-dark);
+            border-radius: var(--radius-xl);
+            padding: var(--space-12) var(--space-10);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* Brand header */
+        .login-brand {
+            text-align: center;
+            margin-bottom: var(--space-10);
+        }
+
+        .login-brand-mark {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            margin-bottom: var(--space-4);
+        }
+
+        .login-brand-mark span {
+            display: block;
+            width: 4px;
+            height: 24px;
+            border-radius: 2px;
+            background: var(--ink);
+        }
+
+        .login-brand-mark span:nth-child(2) {
+            height: 32px;
+            background: var(--accent);
+        }
+
+        .login-brand-mark span:nth-child(3) {
+            height: 18px;
+            background: var(--sage);
+        }
+
+        .login-brand-title {
+            font-family: var(--font-display);
+            font-size: var(--text-3xl);
+            font-weight: 900;
+            color: var(--ink);
+            letter-spacing: -0.03em;
+            margin-bottom: var(--space-2);
+        }
+
+        .login-brand-sub {
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+            font-style: italic;
+            font-family: var(--font-display);
+        }
+
+        /* Form overrides */
+        .login-card .form-group {
+            margin-bottom: var(--space-5);
+        }
+
+        .login-card .form-input {
+            padding: var(--space-4) var(--space-5);
+            border-radius: var(--radius-lg);
+            background: var(--paper);
+            border-color: transparent;
+            font-size: var(--text-base);
+        }
+
+        .login-card .form-input:focus {
+            background: var(--white);
+            border-color: var(--sage);
+        }
+
+        .login-submit {
+            margin-top: var(--space-8);
+        }
+
+        .login-submit .btn {
+            height: 52px;
+            border-radius: var(--radius-lg);
+            font-size: var(--text-base);
+            letter-spacing: 0.04em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-submit .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.1) 100%);
+        }
+
+        .login-alert {
+            margin-bottom: var(--space-6);
+        }
+
+        /* footer */
+        .login-footer {
+            text-align: center;
+            margin-top: var(--space-6);
+            font-size: var(--text-xs);
+            color: var(--sage);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* Loading state */
+        .btn-loading {
+            pointer-events: none;
+        }
+
+        .btn-loading .btn-text {
+            opacity: 0;
+        }
+
+        .btn-loading .btn-spinner {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-loading .btn-spinner .spinner {
+            border-top-color: var(--cream);
+            border-color: rgba(255, 255, 255, 0.3);
+            border-top-color: var(--cream);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-page">
+        <!-- Decorative background -->
+        <div class="login-bg"></div>
+        <div class="login-grid"></div>
+
+        <!-- Login Card -->
+        <div class="login-card">
+            <div class="login-card-inner">
+                <!-- Brand -->
+                <div class="login-brand">
+                    <div class="login-brand-mark">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <h1 class="login-brand-title">注册</h1>
+                    <p class="login-brand-sub">加入 Spring Blog</p>
+                </div>
+
+                <!-- Alert area -->
+                <div id="loginAlert" class="login-alert" style="display:none;"></div>
+
+                <!-- Form -->
+                <form id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="username">用户名</label>
+                        <input class="form-input" type="text" id="username" name="userName" maxlength="20"
+                            autocomplete="username" placeholder="请输入用户名" required>
+                        <div class="form-error" id="usernameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">密码</label>
+                        <input class="form-input" type="password" id="password" name="password" minlength="6"
+                            maxlength="20" autocomplete="new-password" placeholder="请输入密码 (6-20位)" required>
+                        <div class="form-error" id="passwordError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">确认密码</label>
+                        <input class="form-input" type="password" id="confirmPassword" name="confirmPassword"
+                            minlength="6" maxlength="20" autocomplete="new-password" placeholder="再次输入密码" required>
+                        <div class="form-error" id="confirmPasswordError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="githubUrl">GitHub 地址 (可选)</label>
+                        <input class="form-input" type="url" id="githubUrl" name="githubUrl" autocomplete="url"
+                            placeholder="请输入 GitHub 个人主页链接 (https://...)">
+                        <div class="form-error" id="githubUrlError"></div>
+                    </div>
+
+                    <div class="login-submit">
+                        <button type="submit" class="btn btn-primary btn-full btn-lg" id="submitBtn">
+                            <span class="btn-text">注 册</span>
+                            <div class="btn-spinner" style="display:none;">
+                                <div class="spinner"></div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 15px;">
+                        <a href="/login.html"
+                            style="color: var(--sage); font-size: var(--text-sm); text-decoration: none;">已有账号？立即登录</a>
+                    </div>
+                </form>
+
+                <div class="login-footer">Spring Blog © 2026</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script>
+        if (Auth.isLoggedIn()) {
+            window.location.href = '/blog_list.html';
+        }
+
+        const form = document.getElementById('registerForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const githubUrlInput = document.getElementById('githubUrl');
+        const submitBtn = document.getElementById('submitBtn');
+        const alertEl = document.getElementById('loginAlert');
+
+        // ── 校验 ──
+        function validateField(input, errorId, rules) {
+            const errorEl = document.getElementById(errorId);
+            const val = input.value.trim();
+
+            for (const rule of rules) {
+                if (!rule.test(val)) {
+                    input.classList.add('error');
+                    errorEl.textContent = rule.msg;
+                    errorEl.classList.add('visible');
+                    return false;
+                }
+            }
+
+            input.classList.remove('error');
+            errorEl.classList.remove('visible');
+            return true;
+        }
+
+        const usernameRules = [
+            { test: v => v.length > 0, msg: '用户名不能为空' },
+            { test: v => v.length <= 20, msg: '用户名长度不能超过20字符' }
+        ];
+
+        const passwordRules = [
+            { test: v => v.length > 0, msg: '密码不能为空' },
+            { test: v => v.length >= 6, msg: '密码长度不能少于6位' },
+            { test: v => v.length <= 20, msg: '密码长度不能超过20位' }
+        ];
+
+        // 实时校验
+        usernameInput.addEventListener('blur', () => validateField(usernameInput, 'usernameError', usernameRules));
+        passwordInput.addEventListener('blur', () => validateField(passwordInput, 'passwordError', passwordRules));
+        confirmPasswordInput.addEventListener('blur', () => {
+            const rules = [
+                { test: v => v === passwordInput.value, msg: '两次输入的密码不一致' }
+            ];
+            validateField(confirmPasswordInput, 'confirmPasswordError', rules);
+        });
+        githubUrlInput.addEventListener('blur', () => {
+            if (githubUrlInput.value.trim()) {
+                validateField(githubUrlInput, 'githubUrlError', [{ test: v => v.startsWith('http://') || v.startsWith('https://'), msg: '请输入有效的网址 (以 http 或 https 开头)' }]);
+            } else {
+                githubUrlInput.classList.remove('error');
+                document.getElementById('githubUrlError').classList.remove('visible');
+            }
+        });
+
+        // 输入时清除错误态
+        usernameInput.addEventListener('input', () => {
+            usernameInput.classList.remove('error');
+            document.getElementById('usernameError').classList.remove('visible');
+        });
+        passwordInput.addEventListener('input', () => {
+            passwordInput.classList.remove('error');
+            document.getElementById('passwordError').classList.remove('visible');
+        });
+        confirmPasswordInput.addEventListener('input', () => {
+            confirmPasswordInput.classList.remove('error');
+            document.getElementById('confirmPasswordError').classList.remove('visible');
+        });
+        githubUrlInput.addEventListener('input', () => {
+            githubUrlInput.classList.remove('error');
+            document.getElementById('githubUrlError').classList.remove('visible');
+        });
+
+        // ── 提交 ──
+        function setLoading(loading) {
+            if (loading) {
+                submitBtn.classList.add('btn-loading');
+                submitBtn.querySelector('.btn-spinner').style.display = '';
+                submitBtn.disabled = true;
+            } else {
+                submitBtn.classList.remove('btn-loading');
+                submitBtn.querySelector('.btn-spinner').style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        }
+
+        function showAlert(msg, type = 'error') {
+            alertEl.style.display = '';
+            alertEl.className = `login-alert alert alert-${type}`;
+            alertEl.innerHTML = `<span>${type === 'error' ? '⚠' : '✓'}</span><span>${UI.escapeHtml(msg)}</span>`;
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            alertEl.style.display = 'none';
+
+            const v1 = validateField(usernameInput, 'usernameError', usernameRules);
+            const v2 = validateField(passwordInput, 'passwordError', passwordRules);
+            const v3 = validateField(confirmPasswordInput, 'confirmPasswordError', [
+                { test: v => v === passwordInput.value, msg: '两次输入的密码不一致' }
+            ]);
+            let v4 = true;
+            if (githubUrlInput.value.trim()) {
+                v4 = validateField(githubUrlInput, 'githubUrlError', [{ test: v => v.startsWith('http://') || v.startsWith('https://'), msg: '请输入有效的网址 (以 http 或 https 开头)' }]);
+            }
+            if (!v1 || !v2 || !v3 || !v4) return;
+
+            setLoading(true);
+
+            try {
+                const data = await UserApi.register(
+                    usernameInput.value.trim(),
+                    passwordInput.value,
+                    githubUrlInput.value.trim()
+                );
+
+                if (data === true) {
+                    showAlert('注册成功，正在跳转到登录页面…', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/login.html';
+                    }, 1000);
+                } else {
+                    // 如果 data 返回 false，大概率是用户名已存在
+                    showAlert('注册失败，用户名可能已存在，请尝试其他用户名');
+                    setLoading(false);
+                }
+            } catch (err) {
+                showAlert(err.message || '注册失败');
+                setLoading(false);
+            }
+        });
+
+        // Enter 键提交
+        confirmPasswordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') form.requestSubmit();
+        });
+    </script>
+</body>
+
+</html>

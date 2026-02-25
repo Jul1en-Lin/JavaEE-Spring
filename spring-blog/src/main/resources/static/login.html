@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,7 +34,7 @@
       width: 600px;
       height: 600px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(107,143,107,0.08) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(107, 143, 107, 0.08) 0%, transparent 70%);
       animation: float 20s ease-in-out infinite;
     }
 
@@ -45,14 +46,24 @@
       width: 500px;
       height: 500px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(184,134,11,0.06) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(184, 134, 11, 0.06) 0%, transparent 70%);
       animation: float 25s ease-in-out infinite reverse;
     }
 
     @keyframes float {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      33%      { transform: translate(30px, -20px) scale(1.05); }
-      66%      { transform: translate(-20px, 15px) scale(0.95); }
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      33% {
+        transform: translate(30px, -20px) scale(1.05);
+      }
+
+      66% {
+        transform: translate(-20px, 15px) scale(0.95);
+      }
     }
 
     /* Decorative grid lines */
@@ -61,8 +72,8 @@
       inset: 0;
       z-index: 0;
       background-image:
-        linear-gradient(rgba(26,46,26,0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(26,46,26,0.02) 1px, transparent 1px);
+        linear-gradient(rgba(26, 46, 26, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26, 46, 26, 0.02) 1px, transparent 1px);
       background-size: 60px 60px;
     }
 
@@ -166,7 +177,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.1) 100%);
+      background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.1) 100%);
     }
 
     .login-alert {
@@ -202,7 +213,7 @@
 
     .btn-loading .btn-spinner .spinner {
       border-top-color: var(--cream);
-      border-color: rgba(255,255,255,0.3);
+      border-color: rgba(255, 255, 255, 0.3);
       border-top-color: var(--cream);
     }
   </style>
@@ -233,30 +244,15 @@
         <form id="loginForm" novalidate>
           <div class="form-group">
             <label class="form-label" for="username">用户名</label>
-            <input
-              class="form-input"
-              type="text"
-              id="username"
-              name="userName"
-              maxlength="20"
-              autocomplete="username"
-              placeholder="请输入用户名"
-              required>
+            <input class="form-input" type="text" id="username" name="userName" maxlength="20" autocomplete="username"
+              placeholder="请输入用户名" required>
             <div class="form-error" id="usernameError"></div>
           </div>
 
           <div class="form-group">
             <label class="form-label" for="password">密码</label>
-            <input
-              class="form-input"
-              type="password"
-              id="password"
-              name="password"
-              minlength="6"
-              maxlength="20"
-              autocomplete="current-password"
-              placeholder="请输入密码 (6-20位)"
-              required>
+            <input class="form-input" type="password" id="password" name="password" minlength="6" maxlength="20"
+              autocomplete="current-password" placeholder="请输入密码 (6-20位)" required>
             <div class="form-error" id="passwordError"></div>
           </div>
 
@@ -267,6 +263,11 @@
                 <div class="spinner"></div>
               </div>
             </button>
+          </div>
+
+          <div style="text-align: center; margin-top: 15px;">
+            <a href="/register.html"
+              style="color: var(--sage); font-size: var(--text-sm); text-decoration: none;">没有账号？立即注册</a>
           </div>
         </form>
 
@@ -389,4 +390,5 @@
     });
   </script>
 </body>
+
 </html>

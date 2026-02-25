@@ -180,6 +180,13 @@ const UserApi = {
     return result?.data || null;
   },
 
+  /** 注册 */
+  async register(userName, password, githubUrl) {
+    const result = await Api.post('/user/register', { userName, password, githubUrl });
+    if (typeof result === 'boolean') return result;
+    return result?.data !== undefined ? result.data : result;
+  },
+
   /** 获取用户信息 */
   async getUserInfo(userId) {
     const result = await Api.get(`/user/getUserInfo?userId=${userId}`);

@@ -4,6 +4,7 @@ package com.julien.blog.common.utils;
 import com.julien.blog.entity.dataobject.BlogInfo;
 import com.julien.blog.entity.dataobject.UserInfo;
 import com.julien.blog.entity.request.BlogInfoRequest;
+import com.julien.blog.entity.request.UserRegisterRequest;
 import com.julien.blog.entity.response.BlogInfoResponse;
 import com.julien.blog.entity.response.UserInfoResponse;
 import org.springframework.beans.BeanUtils;
@@ -30,5 +31,11 @@ public class BeanTransfer {
         BlogInfo blogInfo = new BlogInfo();
         BeanUtils.copyProperties(blogInfoRequest, blogInfo);
         return blogInfo;
+    }
+
+    public static UserInfo transfer(UserRegisterRequest registerRequest) {
+        UserInfo userInfo = new UserInfo();
+        BeanUtils.copyProperties(registerRequest, userInfo);
+        return userInfo;
     }
 }

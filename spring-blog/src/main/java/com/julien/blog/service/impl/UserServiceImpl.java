@@ -1,5 +1,6 @@
 package com.julien.blog.service.impl;
 
+
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.julien.blog.common.constants.Constants;
@@ -10,6 +11,7 @@ import com.julien.blog.common.utils.Md5Util;
 import com.julien.blog.entity.request.UserLoginRequest;
 import com.julien.blog.entity.dataobject.BlogInfo;
 import com.julien.blog.entity.dataobject.UserInfo;
+import com.julien.blog.entity.request.UserRegisterRequest;
 import com.julien.blog.entity.response.UserInfoResponse;
 import com.julien.blog.entity.response.UserLoginResponse;
 import com.julien.blog.mapper.BlogInfoMapper;
@@ -37,13 +39,12 @@ public class UserServiceImpl implements UserService {
                 .eq(UserInfo::getUserName, req.getUserName())
                 .eq(UserInfo::getDeleteFlag, Constants.UN_DELETED)
         );
-        // 校验(md5)
-//        if (userInfo == null || userInfo.getId() < 0
-//                || !StringUtils.hasLength(userInfo.getPassword())
-//                || !userInfo.getPassword().equals(req.getPassword()))
-//            throw new BlogException("用户不存在或密码错误");
-
-        if (!Md5Util.verify(req.getPassword(),userInfo.getPassword())) {
+        // 校验用户是否存在
+        if (userInfo == null) {
+            throw new BlogException("用户不存在");
+        }
+        // 校验密码(md5)
+        if (!Md5Util.verify(req.getPassword(), userInfo.getPassword())) {
             throw new BlogException("密码错误");
         }
 
@@ -67,6 +68,16 @@ public class UserServiceImpl implements UserService {
         BlogInfo blogInfo = getBlogInfo(blogId);
         UserInfo userInfo = getUserInfoById(blogInfo.getUserId());
         return BeanTransfer.transfer(userInfo);
+    }
+
+    @Override
+    public Boolean register(UserRegisterRequest registerRequest) {
+        log.info("用户注册名:{}",registerRequest.getUserName());
+        registerRequest.setPassword(Md5Util.encrypt(registerRequest.getPassword()));
+        UserInfo userInfo = BeanTransfer.transfer(registerRequest);
+        userInfo.setDeleteFlag(Constants.UN_DELETED);
+        int result = userInfoMapper.insert(userInfo);
+        return result != 0;
     }
 
     // 提取公共功能
