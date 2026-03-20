@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 @ResponseBody
 @ControllerAdvice
 public class ExceptionAdvice {
+
     @ExceptionHandler
     public Object handler(Exception e) {
         log.error("发生异常, e:", e);

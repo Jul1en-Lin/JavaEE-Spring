@@ -33,6 +33,5 @@ public class Md5Util {
         String salt = encryptPassword.substring(0,32);
         String verifyPassword = DigestUtils.md5DigestAsHex((salt + inputPassword).getBytes(StandardCharsets.UTF_8));
         return ((salt + verifyPassword).equals(encryptPassword));
-
     }
 }
